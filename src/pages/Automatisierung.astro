@@ -1,0 +1,90 @@
+---
+import {
+  ArrowDownRight, ArrowUpRight, Bot, Cable, ChartNoAxesColumn, Check, ChevronRight, CircleCheck,
+  ClipboardList, Database, LockKeyhole, Receipt, ShieldCheck, UsersRound, Workflow
+} from '@lucide/astro';
+import Layout from '../components/Layout.astro';
+import WorkflowExplorer from '../components/WorkflowExplorer.astro';
+import { packages } from '../lib/packages';
+import { siteBase } from '../lib/site-paths';
+import '../styles/automation.css';
+
+const custom = packages.find(item => item.id === 'individuell')!;
+const contactHref = `${siteBase}/paket/${custom.id}/#kontakt`;
+const possibilities = [
+  { icon: UsersRound, title: 'CRM', body: 'Kontakte aus Formularen übernehmen und Vorgänge automatisch zuordnen.' },
+  { icon: Receipt, title: 'Rechnungen', body: 'Rechnungsentwürfe aus Aufträgen vorbereiten und Zahlungsstatus abgleichen.' },
+  { icon: ChartNoAxesColumn, title: 'Dashboards', body: 'Kennzahlen aus mehreren Quellen an einem Ort zusammenführen.' },
+  { icon: Bot, title: 'Chatbots', body: 'Häufige Fragen beantworten und komplexere Anliegen an dein Team übergeben.' },
+  { icon: Cable, title: 'Software-Integrationen', body: 'Deine vorhandenen Tools verbinden und Daten zwischen ihnen abgleichen.' },
+  { icon: ClipboardList, title: 'Interne Freigaben', body: 'Aufgaben zur richtigen Person leiten und den Status sichtbar machen.' }
+];
+---
+<Layout title="Automatisierungen für deinen Betrieb – Amin Studio"
+  description="Entdecke acht Beispiele für Prozessautomatisierung und KI im Betrieb. Individuelle Automatisierungen ab 200 € im Monat von Amin Studio.">
+  <main id="inhalt" class="automation-page">
+    <section class="hero automation-hero" aria-labelledby="automation-title">
+      <div class="paper-grid" aria-hidden="true"></div>
+      <div class="shell automation-hero-inner">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> Automatisierungen</p>
+          <h1 id="automation-title">Weniger Büroarbeit.<br/><em>Mehr Zeit fürs Geschäft.</em></h1>
+          <p class="intro">Anfragen zuordnen, Angebote vorbereiten oder Termine bestätigen. Wir verbinden deine Abläufe mit den Tools, die du im Alltag nutzt.</p>
+          <a class="button primary automation-hero-link" href="#workflows">Workflows entdecken <ArrowDownRight size={17} aria-hidden="true" /></a>
+        </div>
+        <div class="automation-diagram" aria-hidden="true">
+          <div class="automation-diagram-bar"><Workflow size={16} /> Beispielablauf</div>
+          <div class="automation-diagram-board">
+            <div class="automation-diagram-step"><ClipboardList size={20} /> Anfrage geht ein</div>
+            <div class="automation-diagram-step"><Database size={20} /> Daten werden erfasst</div>
+            <div class="automation-diagram-step"><CircleCheck size={20} /> Team wird informiert</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <WorkflowExplorer />
+
+    <section class="automation-section shell automation-possibilities" aria-labelledby="possibilities-title">
+      <div class="section-intro">
+        <h2 id="possibilities-title">Was noch <em>geht.</em></h2>
+        <p>Wir setzen dort an, wo in deinem Betrieb regelmäßig Arbeit liegen bleibt oder Daten von Hand übertragen werden.</p>
+      </div>
+      <ul class="automation-cards">
+        {possibilities.map(({icon: Icon, title, body}) => (
+          <li><Icon size={22} stroke-width={1.75} aria-hidden="true" /><div><h3>{title}</h3><p>{body}</p></div></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="automation-section automation-safety" aria-labelledby="safety-title">
+      <div class="shell automation-safety-inner">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> Datenschutz und Sicherheit</p>
+          <h2 id="safety-title">Deine Daten.<br/><em>Klare Regeln.</em></h2>
+          <p>Vor der Umsetzung klären wir, welche Daten durch welche Systeme laufen und wer darauf zugreifen darf.</p>
+        </div>
+        <ul class="automation-safety-list">
+          <li><ShieldCheck size={22} aria-hidden="true" /><div><h3>Daten gezielt verarbeiten</h3><p>Wir besprechen benötigte Felder, eingesetzte Dienste sowie Speicherorte und Löschfristen.</p></div></li>
+          <li><LockKeyhole size={22} aria-hidden="true" /><div><h3>Zugriffe begrenzen</h3><p>Wir planen die benötigten Zugriffsrechte pro Verbindung und klären, wie Zugangsdaten verwaltet werden.</p></div></li>
+          <li><Check size={22} aria-hidden="true" /><div><h3>Freigaben einplanen</h3><p>Bei Bedarf bleibt ein Mensch im Ablauf, etwa für den Versand eines Angebots oder die Prüfung eines KI-Entwurfs.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="automation-section shell" aria-labelledby="custom-title">
+      <div class="automation-offer">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> Custom-Tarif · {custom.name}</p>
+          <h2 id="custom-title">Passend zu <em>deinem Betrieb.</em></h2>
+          <p>Erzähl uns, welche Büroarbeit dir am meisten Zeit kostet. Gemeinsam vereinbaren wir den Leistungsumfang, die Anbindungen und die laufende Betreuung.</p>
+        </div>
+        <div class="automation-offer-action">
+          <p class="automation-price"><small>ab</small> {custom.price} € <span>/ Monat</span></p>
+          <a class="button primary" href={contactHref}>Unverbindlich anfragen <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a class="package-link" href={siteBase + '/#pakete'}>Alle Tarife ansehen <ChevronRight size={16} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

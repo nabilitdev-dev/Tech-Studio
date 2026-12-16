@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Check, Minus } from '@lucide/astro';
 import { features, packages } from '../lib/packages';
+import { automationPath, siteBase } from '../lib/site-paths';
 ---
 <section class="pricing shell" id="pakete" aria-labelledby="price-title">
   <div class="section-intro"><h2 id="price-title">Die <em>Pakete.</em></h2><p>Wähle den Umfang, der zu deinem Betrieb passt.<br/>Hosting und Wartung sind immer dabei.</p></div>
@@ -9,7 +10,7 @@ import { features, packages } from '../lib/packages';
     <thead><tr><th scope="col" class="feature-head">Leistungen <span>im Vergleich</span></th>
     {packages.map((p) => <th scope="col" class:list={['tier',p.id]}><span class="tier-name">{p.name}</span><div class="tier-price">{p.startingAt && <small>ab </small>}{p.price} €</div><span class="per-month">pro Monat</span></th>)}</tr></thead>
     <tbody>{features.map((feature, i) => <tr><th scope="row">{feature}</th>{packages.map(p => <td class={p.id}>{i < p.included ? <><Check size={18} aria-hidden="true"/><span class="sr-only">Enthalten</span></> : <><Minus size={13} class="muted" aria-hidden="true"/><span class="sr-only">Nicht enthalten</span></>}</td>)}</tr>)}</tbody>
-    <tfoot><tr><td></td>{packages.map(p => <td class={p.id}><div class="package-links"><a class="package-link" data-package={p.id} href={'/paket/'+p.id+'/#kontakt'} aria-label={p.name + ' anfragen'}>Paket anfragen <ArrowUpRight size={15} aria-hidden="true"/></a>{p.id === 'individuell' && <a class="package-link package-explore" href="/automatisierungen">Automatisierungen ansehen</a>}</div></td>)}</tr></tfoot>
+    <tfoot><tr><td></td>{packages.map(p => <td class={p.id}><div class="package-links"><a class="package-link" data-package={p.id} href={siteBase+'/paket/'+p.id+'/#kontakt'} aria-label={p.name + ' anfragen'}>Paket anfragen <ArrowUpRight size={15} aria-hidden="true"/></a>{p.id === 'individuell' && <a class="package-link package-explore" href={automationPath}>Automatisierungen ansehen</a>}</div></td>)}</tr></tfoot>
   </table></div>
-  <div class="tier-cards">{packages.map(p => <article class:list={['tier-card',p.id]}><h3>{p.name}</h3><div class="tier-price">{p.startingAt && <small>ab </small>}{p.price} € <span class="per-month">/ Monat</span></div><p>{p.description}</p><ul>{features.slice(0,p.included).map(f => <li><Check size={16} aria-hidden="true"/>{f}</li>)}</ul><div class="package-links"><a class="package-link" data-package={p.id} href={'/paket/'+p.id+'/#kontakt'} aria-label={p.name + ' anfragen'}>Paket anfragen <ArrowUpRight size={16} aria-hidden="true"/></a>{p.id === 'individuell' && <a class="package-link package-explore" href="/automatisierungen">Automatisierungen ansehen</a>}</div></article>)}</div>
+  <div class="tier-cards">{packages.map(p => <article class:list={['tier-card',p.id]}><h3>{p.name}</h3><div class="tier-price">{p.startingAt && <small>ab </small>}{p.price} € <span class="per-month">/ Monat</span></div><p>{p.description}</p><ul>{features.slice(0,p.included).map(f => <li><Check size={16} aria-hidden="true"/>{f}</li>)}</ul><div class="package-links"><a class="package-link" data-package={p.id} href={siteBase+'/paket/'+p.id+'/#kontakt'} aria-label={p.name + ' anfragen'}>Paket anfragen <ArrowUpRight size={16} aria-hidden="true"/></a>{p.id === 'individuell' && <a class="package-link package-explore" href={automationPath}>Automatisierungen ansehen</a>}</div></article>)}</div>
 </section>

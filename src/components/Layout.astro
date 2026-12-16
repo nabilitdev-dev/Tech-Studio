@@ -2,14 +2,15 @@
 import Brand from './Brand.astro';
 import { ArrowUpRight, ArrowUp } from '@lucide/astro';
 import '../styles/site.css';
+import { automationPath, siteBase } from '../lib/site-paths';
 interface Props { title?: string; description?: string; home?: boolean }
 const {
   title = 'Amin Studio – Webdesign für deinen Betrieb',
   description = 'Professionelles Webdesign für lokale Betriebe. Amin Studio gestaltet und betreut deine Website mit Hosting und Wartung ab 50 € im Monat.',
   home = false
 } = Astro.props;
-const base = home ? '' : '/';
-const automationPage = Astro.url.pathname.replace(/\/$/, '') === '/automatisierungen';
+const base = home ? '' : siteBase + '/';
+const automationPage = Astro.url.pathname.replace(/\/$/, '') === automationPath;
 ---
 <!doctype html>
 <html lang="de" data-intro-key={home ? 'amin-studio:intro:v5' : undefined}>
@@ -17,7 +18,7 @@ const automationPage = Astro.url.pathname.replace(/\/$/, '') === '/automatisieru
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f8f2" />
     <meta name="description" content={description} />
-    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href={siteBase + '/mark.svg'} type="image/svg+xml" />
     <title>{title}</title>
     {home && <script is:inline>
       (() => {
@@ -38,7 +39,7 @@ const automationPage = Astro.url.pathname.replace(/\/$/, '') === '/automatisieru
         <nav aria-label="Hauptnavigation">
           <a class:list={['nav-link', { current: home }]} href={base + '#studio'}>Studio</a>
           <a class="nav-link" href={base + '#pakete'}>Pakete</a>
-          <a class:list={['nav-link', 'automation-nav', { current: automationPage }]} href="/automatisierungen" aria-current={automationPage ? 'page' : undefined}>Automatisierungen</a>
+          <a class:list={['nav-link', 'automation-nav', { current: automationPage }]} href={automationPath} aria-current={automationPage ? 'page' : undefined}>Automatisierungen</a>
           <a class="nav-cta" href={base + '#kontakt'} data-open-inquiry>Projekt anfragen <ArrowUpRight size={16} aria-hidden="true" /></a>
         </nav>
       </div>
