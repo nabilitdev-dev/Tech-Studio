@@ -1,0 +1,9 @@
+---
+import Layout from '../../components/Layout.astro';
+import Inquiry from '../../components/Inquiry.astro';
+import { packages } from '../../lib/packages';
+export function getStaticPaths() {
+  return packages.map(p => ({ params: { paket: p.id }, props: { name: p.name } }));
+}
+---
+<Layout title={Astro.props.name + ' anfragen – Amin Studio'}><main id="inhalt"><Inquiry paket={Astro.params.paket}/></main></Layout>

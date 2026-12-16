@@ -1,0 +1,18 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { packages } from '../lib/packages';
+interface Props { name?:string; email?:string; idea?:string; paket?:string; error?:string }
+const { name = '', email = '', idea = '', paket = '', error = '' } = Astro.props;
+---
+<section class="inquiry" id="kontakt" aria-labelledby="contact-title">
+ <div class="shell contact-grid"><div class="contact-copy"><p class="eyebrow"><span aria-hidden="true"></span> Projektanfrage</p><h2 id="contact-title">Was hast <br/>du <em>vor?</em></h2><p>Erzähl mir von deinem Betrieb und deiner Idee. Ich melde mich persönlich bei dir.</p></div>
+ <form action="/api/kontakt" method="post" id="inquiry-form">
+   <div class="fields"><label>Dein Name<input type="text" name="name" autocomplete="name" maxlength="100" required value={name}/></label>
+   <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" maxlength="254" required value={email}/></label></div>
+   <div class="field"><label for="package-select">Paket</label><select name="paket" id="package-select"><option value="">Noch offen</option>{packages.map(p => <option value={p.id} selected={paket === p.id}>{p.name} · {p.startingAt ? 'ab ' : ''}{p.price} €/Monat</option>)}</select></div>
+   <label>Deine Projektidee<textarea name="idee" rows="3" maxlength="5000" required placeholder="Was möchtest du mit deiner Website erreichen?">{idea}</textarea></label>
+   <button type="submit" class="button primary">Anfrage senden <ArrowUpRight size={17} aria-hidden="true"/></button>
+   <p class="form-status" role="status" aria-live="polite" tabindex="-1">{error}</p>
+ </form></div>
+</section>
+<script>import '../scripts/inquiry';</script>

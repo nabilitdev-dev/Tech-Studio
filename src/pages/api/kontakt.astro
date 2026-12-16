@@ -1,0 +1,33 @@
+---
+import Layout from '../../components/Layout.astro';
+import Inquiry from '../../components/Inquiry.astro';
+import { readInquiry, validInquiry, sendInquiry } from '../../lib/send-inquiry';
+export const prerender = false;
+if (Astro.request.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST'}});
+Astro.response.headers.set('Cache-Control', 'no-store');
+let values = { name:'', email:'', idea:'', paket:'' };
+let status = 400;
+let message = 'Prüfe bitte deinen Namen, deine E-Mail-Adresse, die Paketauswahl und deine Projektidee.';
+let form: FormData | undefined;
+try { form = await Astro.request.formData(); } catch { /* An unsupported request receives a validation error. */ }
+if (form) {
+  values = readInquiry(form);
+  if (validInquiry(values)) {
+    try {
+      await sendInquiry(values);
+      status = 200;
+      message = 'Vielen Dank! Deine Anfrage ist angekommen. Ich melde mich persönlich bei dir.';
+    } catch {
+      status = 503;
+      message = 'Deine Anfrage konnte nicht versendet werden. Bitte versuche es später noch einmal.';
+    }
+  }
+}
+if (Astro.request.headers.get('Accept')?.includes('application/json')) {
+  return Response.json({ok:status === 200, message}, {status, headers:{'Cache-Control':'no-store'}});
+}
+Astro.response.status = status;
+---
+<Layout title="Projektanfrage – Amin Studio"><main id="inhalt">
+  {status === 200 ? <div class="shell result"><h1>Vielen <em>Dank.</em></h1><p>{message}</p><a class="button primary" href="/">Zur Startseite</a></div> : <Inquiry {...values} error={message}/>}
+</main></Layout>

@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import artwork from '../assets/studio-monogramm.png';
+import Brand from './Brand.astro';
+import { ArrowDownRight, Play, Monitor, Smartphone, PanelsTopLeft, Menu, MousePointer2, PenTool, Cloud, MessagesSquare } from '@lucide/astro';
+const services = [
+  { icon: PenTool, label: 'Individuelles Design' },
+  { icon: Smartphone, label: 'Mobiloptimiert' },
+  { icon: Cloud, label: 'Hosting & Wartung' },
+  { icon: MessagesSquare, label: 'Persönliche Betreuung' }
+];
+---
+<section id="studio" class="hero" aria-labelledby="headline">
+  <div class="paper-grid" aria-hidden="true"></div>
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span aria-hidden="true"></span> Webdesign im Abo</p>
+      <h1 id="headline">
+        <span class="headline-line">Webdesign</span>{' '}
+        <span class="headline-line">für deinen</span>{' '}
+        <span class="headline-line"><em>Betrieb.</em></span>
+      </h1>
+      <p class="intro">Deine professionelle Website mit Hosting und Wartung. Persönlich betreut, <strong>ab 50 € im Monat.</strong></p>
+      <div class="hero-actions">
+        <a class="button primary" id="pricing-link" href="#pakete">Pakete ansehen <ArrowDownRight size={18} aria-hidden="true" /></a>
+        <button type="button" class="replay" data-replay hidden><Play size={14} fill="currentColor" aria-hidden="true" /> Aufbau abspielen</button>
+      </div>
+    </div>
+    <figure class="design-scene" aria-label="Interaktive Vorschau des Amin-Studio-Designs">
+      <div class="scene-grid" aria-hidden="true"></div>
+      <div class="editor" data-view="desktop">
+        <div class="editor-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span><PanelsTopLeft size={12} aria-hidden="true" /> Startseite</span><span class="file-ext">.design</span></div>
+        <div class="artboard">
+          <div class="mock-page">
+            <div class="mock-nav" aria-hidden="true"><Brand small /><Menu size={14}/></div>
+            <div class="mini-headline" aria-hidden="true">Webdesign für deinen <em>Betrieb.</em></div>
+            <div class="art-selection"><Image src={artwork} widths={[360, 540, 800, 1080]} sizes="(max-width: 720px) 84vw, (max-width: 1250px) 40vw, 525px" width={800} height={533} format="webp" quality={82} loading="eager" fetchpriority="high" alt="Skulpturales Studio-A aus gefaltetem, kobaltblauem Metall." /><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="editor-foot"><span class="preview-dot"></span>Studio-Vorschau</div>
+      </div>
+      <div class="canvas-cursor" aria-hidden="true"><MousePointer2 size={29} fill="currentColor" stroke="white" stroke-width={1.4}/><span>Amin</span></div>
+      <div class="viewport-control" data-viewport hidden role="group" aria-label="Vorschauformat">
+        <button type="button" data-mode="desktop" aria-label="Desktopvorschau" title="Desktopvorschau" aria-pressed="true"><Monitor size={17} aria-hidden="true" /></button>
+        <button type="button" data-mode="mobile" aria-label="Mobilvorschau" title="Mobilvorschau" aria-pressed="false"><Smartphone size={16} aria-hidden="true" /></button>
+      </div>
+    </figure>
+  </div>
+</section>
+<div class="benefits"><ul class="shell">{services.map(({ icon: Icon, label }) => <li><Icon size={20} stroke-width={1.6} aria-hidden="true"/>{label}</li>)}</ul></div>
+<div class="build-layer" aria-hidden="true" inert></div>
+<template id="build-cursor"><span class="flying-cursor"><MousePointer2 size={24} fill="currentColor" stroke="white" stroke-width={1.5}/><b></b></span></template>
+<template id="build-frame"><div class="text-frame"><i></i><i></i><i></i><i></i></div></template>
+<script>import '../scripts/studio';</script>

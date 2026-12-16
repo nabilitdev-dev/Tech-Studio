@@ -1,0 +1,50 @@
+---
+import Brand from './Brand.astro';
+import { ArrowUpRight, ArrowUp } from '@lucide/astro';
+import '../styles/site.css';
+interface Props { title?: string; description?: string; home?: boolean }
+const {
+  title = 'Amin Studio – Webdesign für deinen Betrieb',
+  description = 'Professionelles Webdesign für lokale Betriebe. Amin Studio gestaltet und betreut deine Website mit Hosting und Wartung ab 50 € im Monat.',
+  home = false
+} = Astro.props;
+const base = home ? '' : '/';
+const automationPage = Astro.url.pathname.replace(/\/$/, '') === '/automatisierungen';
+---
+<!doctype html>
+<html lang="de" data-intro-key={home ? 'amin-studio:intro:v5' : undefined}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f2" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    {home && <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        if (location.hash || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try { if (sessionStorage.getItem(root.dataset.introKey)) return; } catch {}
+        root.dataset.intro = 'armed';
+        // Release the static page if the animation module cannot start.
+        setTimeout(() => { if (root.dataset.intro === 'armed') delete root.dataset.intro; }, 1800);
+      })();
+    </script>}
+  </head>
+  <body id="oben">
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
+    <header class="masthead">
+      <div class="shell mast-inner">
+        <a class="brand-link" href={base + '#oben'} aria-label="Amin Studio – Startseite"><Brand /></a>
+        <nav aria-label="Hauptnavigation">
+          <a class:list={['nav-link', { current: home }]} href={base + '#studio'}>Studio</a>
+          <a class="nav-link" href={base + '#pakete'}>Pakete</a>
+          <a class:list={['nav-link', 'automation-nav', { current: automationPage }]} href="/automatisierungen" aria-current={automationPage ? 'page' : undefined}>Automatisierungen</a>
+          <a class="nav-cta" href={base + '#kontakt'} data-open-inquiry>Projekt anfragen <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </nav>
+      </div>
+      <span class="header-rule" aria-hidden="true"></span>
+    </header>
+    <slot />
+    <footer><div class="shell footer-inner"><a class="brand-link" href={base + '#oben'} aria-label="Amin Studio – Startseite"><Brand small /></a><a href="#oben">Nach oben <ArrowUp size={15} aria-hidden="true"/></a></div></footer>
+  </body>
+</html>

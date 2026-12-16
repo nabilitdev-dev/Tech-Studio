@@ -1,0 +1,186 @@
+.automation-hero { border-bottom: 1px solid var(--line) }
+.automation-hero-inner {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, .39fr);
+  align-items: center; gap: clamp(24px, 4vw, 72px); padding-block: clamp(56px, 7.4vw, 110px)
+}
+.automation-hero h1 { width: auto; font-size: clamp(45px, 6.05vw, 92px); line-height: 1; text-wrap: balance }
+.automation-hero .intro { max-width: 485px }
+.automation-hero-link { margin-top: 23px }
+.automation-diagram {
+  background: #fffefa; border: 1px solid var(--line); border-radius: 11px;
+  box-shadow: 0 12px 30px #2929560c; transform: rotate(-3deg)
+}
+.automation-diagram-bar {
+  display: flex; align-items: center; gap: 8px; padding: 11px 15px; border-bottom: 1px solid var(--line);
+  font: 550 11px/1.3 var(--mono); color: var(--muted)
+}
+.automation-diagram svg { color: var(--blue); flex: none }
+.automation-diagram-board {
+  display: grid; justify-items: center; gap: 18px; padding: 20px 14px; border-radius: 0 0 10px 10px;
+  background: #f0f1ff radial-gradient(circle, #c4c9f3 .8px, transparent 1px) 0 0 / 15px 15px
+}
+.automation-diagram-step {
+  position: relative; display: flex; align-items: center; gap: 10px; min-width: 190px;
+  padding: 10px 12px; border-radius: 6px; border: 1px solid #d5d8f6; background: #fff;
+  font-size: 13px; font-weight: 630
+}
+.automation-diagram-step + .automation-diagram-step::before {
+  content: ''; position: absolute; width: 1px; height: 19px; bottom: 100%; left: 50%; background: var(--blue)
+}
+.automation-diagram-step:last-child { background: var(--blue); border-color: var(--blue); color: #fff }
+.automation-diagram-step:last-child svg { color: inherit }
+
+.automation-section { padding-block: clamp(49px, 5vw, 77px) }
+.automation-section .section-intro > p { max-width: 38ch }
+.automation-possibilities { padding-top: 8px }
+.flow-explorer { border: 1px solid var(--line); border-radius: 11px; background: #fffefa }
+[data-ready] .flow-explorer { display: grid; grid-template-columns: minmax(168px, .26fr) minmax(0, 1fr) }
+[data-workflow-explorer]:not([data-ready]) :is(.flow-picker, .flow-controls) { display: none }
+.flow-picker { padding: clamp(13px, 2vw, 22px); border-right: 1px solid var(--line); background: #f4f4ee; border-radius: 10px 0 0 10px }
+.flow-picker-label, .flow-overline {
+  color: var(--muted); font: 600 11px/1.35 var(--mono); text-transform: uppercase; letter-spacing: .085em
+}
+.flow-picker-label { margin: 3px 8px 13px }
+.flow-choices { display: grid; gap: 3px }
+.flow-choice {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 43px;
+  width: 100%; border: 0; border-radius: 6px; padding: 8px 9px;
+  background: transparent; color: var(--ink); text-align: left; font-size: 14px; font-weight: 610; overflow-wrap: anywhere
+}
+.flow-choice svg { flex: none; opacity: 0 }
+.flow-choice:hover, .flow-choice[aria-pressed='true'] { background: #e7eaff; color: #2637bb }
+.flow-choice[aria-pressed='true'] svg { opacity: 1 }
+.flow-mobile-picker { display: none }
+.flow-panels { min-width: 0; container-type: inline-size }
+.flow-panel { color: var(--ink) }
+.flow-panel-heading, .flow-content, .flow-controls { padding-inline: clamp(16px, 3vw, 40px) }
+.flow-panel-heading {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  padding-block: clamp(20px, 3vw, 35px) 22px
+}
+.flow-panel-heading h3 { font-size: clamp(25px, 3vw, 40px); line-height: 1.08; letter-spacing: -.055em; overflow-wrap: anywhere }
+.flow-panel-heading p, .flow-content p, .flow-technical p, .automation-safety p, .automation-offer > div:first-child > p:last-child {
+  font-size: 15px; line-height: 1.55; color: var(--muted)
+}
+.flow-panel-heading p { max-width: 53ch; margin-top: 8px }
+.flow-demo {
+  display: flex; align-items: center; flex: none; gap: 7px; color: #384088; background: #eef0ff;
+  padding: 6px 9px; border-radius: 5px; font: 550 11px/1.3 var(--mono)
+}
+.flow-canvas {
+  margin-inline: clamp(10px, 2vw, 26px); padding: 23px clamp(11px, 2.4vw, 30px);
+  border: 1px solid #dfe1f2; border-radius: 8px;
+  background: #f7f7ff radial-gradient(circle, #c1c6ec 0.75px, transparent 1px) 0 0 / 15px 15px
+}
+.flow-graph {
+  --connector-size: 26px;
+  list-style: none; margin: 0; padding: 0; display: grid; align-items: stretch;
+  grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--connector-size)
+}
+.flow-step { position: relative; min-width: 0 }
+.flow-node {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px;
+  position: relative; width: 100%; height: 100%; min-height: 96px; padding: 8px 6px; text-align: center;
+  background: #fff; color: var(--ink); border: 1px solid #cdd1e7; border-radius: 7px;
+  font-size: clamp(12px, 1.15vw, 14px); font-weight: 650; line-height: 1.18; overflow-wrap: anywhere;
+  box-shadow: 0 3px 7px #343c650a; transition: background .2s, border-color .2s, box-shadow .2s
+}
+.flow-node-icon { display: grid; place-items: center; width: 36px; aspect-ratio: 1; flex: none; border-radius: 7px; background: #eef0ff; color: var(--blue) }
+.flow-node:enabled:hover, .flow-node[aria-pressed='true'] { border-color: var(--blue); background: #f3f4ff }
+.flow-step[data-state='done'] .flow-node-icon { background: #e4e9ff; color: #2637bb }
+.flow-step[data-state='active'] .flow-node { box-shadow: 0 0 0 2px var(--blue); border-color: var(--blue); background: #eef0ff }
+.flow-step[data-state='active'] .flow-node-icon { color: #fff; background: var(--blue) }
+.flow-connector { position: absolute; width: var(--connector-size); height: 2px; left: 100%; top: calc(50% - 1px); background: #a9afd3; color: #747da9; pointer-events: none }
+.flow-connector::before { content: ''; position: absolute; inset: 0; background: var(--blue); transform: scaleX(0); transform-origin: left center }
+.flow-connector::after {
+  content: ''; position: absolute; right: 3px; top: -2px; height: 6px; width: 6px;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg)
+}
+.flow-step[data-state='active'] .flow-connector::before { animation: flow-forward .68s .12s both }
+.flow-step[data-state='done'] .flow-connector::before { transform: scaleX(1) }
+.flow-step[data-state] .flow-connector { color: var(--blue) }
+@keyframes flow-forward { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+.flow-content { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; padding-top: 24px }
+.flow-content h4 { margin: 2px 0 7px; font-size: 16px; letter-spacing: -.018em }
+.flow-explanation { padding-right: 15px; min-width: 0 }
+.flow-explanation h4 { margin-top: 5px }
+.flow-benefits { border-left: 1px solid var(--line); padding-left: 20px }
+.flow-benefits ul { padding: 0; list-style: none; display: grid; gap: 5px }
+.flow-benefits li { display: flex; align-items: flex-start; gap: 7px; font-size: 14px; line-height: 1.4 }
+.flow-benefits svg { flex: none; color: var(--blue); margin-top: 2px }
+.flow-controls { padding-block: 20px; display: flex; gap: 12px 17px; align-items: center; flex-wrap: wrap }
+.flow-simulate { gap: 9px }
+.flow-status { color: var(--muted); font-size: 13px }
+.flow-technical { border-top: 1px solid var(--line) }
+.flow-technical summary {
+  display: flex; align-items: center; gap: 9px; cursor: pointer; padding: 15px clamp(16px, 3vw, 40px);
+  font-size: 14px; font-weight: 610; list-style: none
+}
+.flow-technical summary::-webkit-details-marker { display: none }
+.flow-technical summary:focus-visible { outline-offset: -3px }
+.flow-technical summary svg { color: var(--blue); flex: none }
+.flow-technical summary svg:last-child { margin-left: auto }
+.flow-technical[open] summary svg:last-child { transform: rotate(180deg) }
+.flow-technical > div { padding: 0 clamp(16px, 3vw, 40px) 19px }
+.flow-technical ul { display: flex; flex-wrap: wrap; list-style: none; gap: 6px; padding: 0; margin-top: 11px }
+.flow-technical li { padding: 4px 8px; border-radius: 5px; border: 1px solid #dce0f7; background: #f4f4ff; color: #373d70; font-size: 13px }
+
+.automation-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 }
+.automation-cards li {
+  display: flex; align-items: flex-start; gap: 14px; padding: clamp(15px, 2vw, 26px);
+  background: #fffefa; border: 1px solid var(--line); border-radius: 8px
+}
+.automation-cards svg, .automation-safety-list svg { color: var(--blue); flex: none; margin-top: 2px }
+.automation-cards h3, .automation-safety-list h3 { font-size: 17px; line-height: 1.2; letter-spacing: -.028em; margin-bottom: 6px }
+.automation-cards p { color: var(--muted); font-size: 14px; line-height: 1.48 }
+.automation-safety { background: #f0f1ff; border-block: 1px solid #dadef3 }
+.automation-safety-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 6vw, 90px) }
+.automation-safety h2 { margin: 12px 0 15px }
+.automation-safety-list { display: grid; align-content: start; list-style: none; padding: 0 }
+.automation-safety-list li { display: flex; align-items: start; gap: 12px; padding: 15px 0; border-top: 1px solid #d3d8f0 }
+.automation-safety-list li:last-child { border-bottom: 1px solid #d3d8f0 }
+.automation-offer {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 6vw; align-items: center;
+  padding: clamp(20px, 4vw, 59px); border: 1px solid var(--line); border-radius: 10px; background: #fffefa
+}
+.automation-offer h2 { margin: 11px 0 12px; font-size: clamp(40px, 4.7vw, 69px) }
+.automation-offer-action { display: flex; flex-direction: column; gap: 8px; align-items: flex-start }
+.automation-price { margin-bottom: 3px; font-size: clamp(34px, 3.8vw, 53px); font-weight: 580; letter-spacing: -.06em; white-space: nowrap }
+.automation-price :is(small, span) { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--muted) }
+
+@container (max-width: 575px) {
+  .flow-graph { --connector-size: 16px; grid-auto-flow: row }
+  .flow-node { min-height: 48px; flex-direction: row; justify-content: flex-start; padding: 5px 11px; text-align: left }
+  .flow-node-icon { width: 33px }
+  .flow-connector { width: 2px; height: var(--connector-size); top: 100%; left: 27px }
+  .flow-connector::before { transform: scaleY(0); transform-origin: center top }
+  .flow-connector::after { top: auto; right: auto; left: -2px; bottom: 3px; transform: rotate(135deg) }
+  .flow-step[data-state='active'] .flow-connector::before { animation-name: flow-down }
+  .flow-step[data-state='done'] .flow-connector::before { transform: scaleY(1) }
+}
+@keyframes flow-down { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@media (max-width: 800px) {
+  .automation-hero-inner { grid-template-columns: 1fr }
+  .automation-diagram { display: none }
+  [data-ready] .flow-explorer { display: block }
+  .flow-picker { border-right: 0; border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0 }
+  .flow-choices { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 640px) {
+  .flow-choices { display: none }
+  .flow-mobile-picker { position: relative; display: block }
+  .flow-picker-label { margin: 1px 0 6px }
+  .flow-mobile-picker select { appearance: none; min-height: 43px; width: 100%; padding: 8px 34px 8px 11px; border: 1px solid #cdd1e7; border-radius: 6px; color: var(--ink); background: #fff }
+  .flow-mobile-picker svg { pointer-events: none; position: absolute; right: 11px; top: 13px; color: var(--blue) }
+  .automation-cards, .automation-safety-inner, .automation-offer { grid-template-columns: 1fr }
+}
+@media (max-width: 460px) {
+  .flow-content { grid-template-columns: 1fr; gap: 12px }
+  .flow-benefits { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line) }
+  .flow-demo { display: none }
+  .automation-hero h1 { font-size: clamp(38px, 11vw, 52px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-step[data-state='active'] .flow-connector::before { animation: none; transform: none }
+}
