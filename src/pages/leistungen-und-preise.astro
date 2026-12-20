@@ -2,8 +2,8 @@
 import Layout from '../components/Layout.astro';
 import Inquiry from '../components/Inquiry.astro';
 import { comparison, packages } from '../lib/packages';
-import { siteBase } from '../lib/site-paths';
-import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+import { automationPath, siteBase } from '../lib/site-paths';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
 ---
 <Layout title="Leistungen und Preise – Amin Studio" section="pricing"
   description="Vergleiche Basic, Business und Enterprise im Detail. Alle Leistungen für Website-Wartung, SEO und Automatisierungen bei Amin Studio.">
@@ -22,7 +22,6 @@ import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
             {packages.map(p => <th scope="col" class:list={{ selected: p.id === 'business' }}>
               <span>{p.name}</span>
               <small>{p.price === null ? 'Individuell' : p.price + ' € / Monat'}</small>
-              {p.id === 'business' && <span class="plan-badge">★ Unsere Empfehlung</span>}
             </th>)}
           </tr></thead>
           <tbody>{comparison.map(row => <tr>
@@ -50,6 +49,7 @@ import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
           <h2>Automatisierungen</h2>
           <p>Bei Business kommen beispielsweise die Weiterleitung von Website-Anfragen oder automatische Eingangsbestätigungen infrage. Der konkrete Umfang und mögliche Einrichtungskosten werden vor Buchung vereinbart.</p>
           <p>Bei Enterprise werden komplexere Abläufe, etwa CRM-Anbindungen und KI-gestützte Prozesse, individuell geplant.</p>
+          <a class="automation-detail-link" href={automationPath + '/'}>Automatisierungsübersicht ansehen <ArrowRight size={16} aria-hidden="true"/></a>
         </article>
       </div>
     </section>

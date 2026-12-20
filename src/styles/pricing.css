@@ -108,6 +108,9 @@
 .detail-info p + p, .detail-info li + li { margin-top: 10px }
 .detail-info ul { padding-left: 19px }
 .detail-info strong { color: var(--ink); font-weight: 550 }
+.automation-detail-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--body); font-size: 14px; font-weight: 500 }
+.automation-detail-link svg { color: var(--blue) }
+.automation-detail-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px }
 @media (max-width: 900px) and (min-width: 761px) {
   .plan-card { padding: 17px }
   .plan-card-head { min-height: 58px; align-content: center }
