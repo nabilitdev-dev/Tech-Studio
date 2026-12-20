@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { Check, CheckCheck, CalendarDays, FolderOpen, FileText, Server, MessagesSquare, Monitor, Mail, ChartNoAxesColumn, Smartphone, Mountain, MousePointer2 } from '@lucide/astro';
+import mountain from '../assets/nordgrat.png';
+import type { Topic } from '../lib/topics';
+
+interface Props { demo: Topic['demo'] }
+const { demo: { kind, name, rows, result } } = Astro.props;
+const Icon = { website: Monitor, mobile: Smartphone, table: FolderOpen, inbox: Mail, chart: ChartNoAxesColumn, chat: MessagesSquare, system: Server, document: FileText, calendar: CalendarDays }[kind];
+---
+<div class={'scene scene-' + kind} aria-hidden="true">
+  <div class="rays"><i></i><i></i><i></i></div>
+  <div class="scene-grid"></div>
+  <div class="scene-window">
+    <div class="scene-bar">
+      <Icon size={17} stroke-width={1.7}/><span>{name}</span>
+      <span class="scene-dots"><i></i><i></i><i></i></span>
+    </div>
+    {kind === 'website' || kind === 'mobile' ?
+      <div class="scene-mountain">
+        <Image src={mountain} width={920} format="webp" quality={82} loading="eager" alt="" />
+        <span><Mountain size={19}/> Nordgrat</span>
+        <div>Hoch hinaus.<MousePointer2 size={26} fill="#8397ff" stroke-width={1.4}/></div>
+      </div>
+      : kind === 'chat' ?
+      <div class="scene-messages">{rows.map(([by, line]) => <div><p>{line}</p><span>{by}<CheckCheck size={14}/></span></div>)}</div>
+      : kind === 'chart' ?
+      <div class="scene-chart">{rows.map(([day,n]) => <div><b style={'height:' + Number(n)*4.5 + '%'}><span>{n}</span></b>{day}</div>)}</div>
+      : <div class="scene-content">
+        {kind === 'document' && <div class="scene-file"><i class="brand-mark"></i><div><i></i><i></i></div></div>}
+        {kind === 'calendar' && <div class="scene-week">{['Mo','Di','Mi','Do','Fr'].map((day, i) => <span>{day}<b>{12+i}</b></span>)}</div>}
+        {kind === 'system' && <div class="scene-signal">{Array.from({length: 42}, (_, i) => <i style={'opacity:' + (.45 + .55 * Math.cos(i*.32)**2)}></i>)}</div>}
+        {rows.map(([label, value]) => <div class="scene-row">
+          {kind === 'inbox' && <Mail size={15}/>}<span>{label}</span><b>{value}</b>
+        </div>)}
+      </div>
+    }
+  </div>
+  <div class="scene-notice">
+    <span><Check size={17} stroke-width={2.2} /></span>
+    <div><strong>{result[0]}</strong><p>{result[1]}</p></div>
+  </div>
+  <span class="scene-stamp">Beispielansicht</span>
+</div>

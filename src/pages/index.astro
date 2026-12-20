@@ -1,7 +1,25 @@
 ---
 import Layout from '../components/Layout.astro';
 import StudioHero from '../components/StudioHero.astro';
+import Services from '../components/Services.astro';
+import { industries } from '../lib/branchen';
+import { branchesPath } from '../lib/site-paths';
 import Pricing from '../components/Pricing.astro';
 import Inquiry from '../components/Inquiry.astro';
+const subjects = industries.map(({ slug, subject }) => [slug, subject]);
 ---
-<Layout home><main id="inhalt"><StudioHero/><Pricing/><Inquiry/></main></Layout>
+<Layout home><main id="inhalt"><StudioHero/><Services/><Pricing/><Inquiry/></main>
+  <script define:vars={{ subjects, branchesPath }}>
+    // Bookmarks to the former home section still lead to the directory.
+    if (location.hash === '#branchen') location.replace(branchesPath);
+    const branch = new URLSearchParams(location.search).get('branche');
+    const business = new Map(subjects).get(branch);
+    const message = document.querySelector('#inquiry-form textarea');
+    if (branch === 'andere') {
+      document.querySelector('[data-idea-label]').textContent = 'Deine Branche und Projektidee';
+      message.placeholder = 'In welcher Branche arbeitest du und was soll deine Website können?';
+    } else if (business && !message.value) {
+      message.value = 'Ich möchte eine Website für ' + business + ' erstellen lassen. ';
+    }
+  </script>
+</Layout>

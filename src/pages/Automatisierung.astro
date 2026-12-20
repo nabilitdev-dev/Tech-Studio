@@ -4,9 +4,12 @@ import {
   ClipboardList, Database, LockKeyhole, Receipt, ShieldCheck, UsersRound, Workflow
 } from '@lucide/astro';
 import Layout from '../components/Layout.astro';
+import TopicFAQ from '../components/TopicFAQ.astro';
 import WorkflowExplorer from '../components/WorkflowExplorer.astro';
 import { packages } from '../lib/packages';
-import { siteBase } from '../lib/site-paths';
+import { extras, topics } from '../lib/topics';
+import { workflows } from '../lib/workflows';
+import { topicPath, siteBase } from '../lib/site-paths';
 import '../styles/automation.css';
 
 const custom = packages.find(item => item.id === 'individuell')!;
@@ -20,16 +23,15 @@ const possibilities = [
   { icon: ClipboardList, title: 'Interne Freigaben', body: 'Aufgaben zur richtigen Person leiten und den Status sichtbar machen.' }
 ];
 ---
-<Layout title="Automatisierungen für deinen Betrieb – Amin Studio"
-  description="Entdecke acht Beispiele für Prozessautomatisierung und KI im Betrieb. Individuelle Automatisierungen ab 200 € im Monat von Amin Studio.">
+<Layout section="automation" service="Prozessautomatisierung" inquiryHref={contactHref} title="Prozessautomatisierung in München – Amin Studio"
+  description="14 Automatisierungen für Betriebe in München und Umgebung. Probiere acht Abläufe aus und sieh, wie Anfragen, Angebote und Termine ineinandergreifen.">
   <main id="inhalt" class="automation-page">
     <section class="hero automation-hero" aria-labelledby="automation-title">
-      <div class="paper-grid" aria-hidden="true"></div>
       <div class="shell automation-hero-inner">
         <div>
-          <p class="eyebrow"><span aria-hidden="true"></span> Automatisierungen</p>
+          <p class="eyebrow"><span aria-hidden="true"></span> Prozessautomatisierung · München</p>
           <h1 id="automation-title">Weniger Büroarbeit.<br/><em>Mehr Zeit fürs Geschäft.</em></h1>
-          <p class="intro">Anfragen zuordnen, Angebote vorbereiten oder Termine bestätigen. Wir verbinden deine Abläufe mit den Tools, die du im Alltag nutzt.</p>
+          <p class="intro">Wo bleibt in deinem Betrieb Arbeit liegen? Wir verbinden die Tools, die du im Raum München für Anfragen, Angebote und Termine nutzt.</p>
           <a class="button primary automation-hero-link" href="#workflows">Workflows entdecken <ArrowDownRight size={17} aria-hidden="true" /></a>
         </div>
         <div class="automation-diagram" aria-hidden="true">
@@ -45,14 +47,24 @@ const possibilities = [
 
     <WorkflowExplorer />
 
+    <section class="shell process-index" aria-labelledby="process-list">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> Abläufe im Detail</p>
+        <h2 id="process-list">Vom ersten Kontakt<br/><em>bis zum Feedback.</em></h2>
+      </div>
+      <ul>{workflows.map(w => <li>
+        <a href={topicPath(w.id)}>{w.title}<ArrowUpRight size={16} aria-hidden="true"/></a>
+      </li>)}</ul>
+    </section>
+
     <section class="automation-section shell automation-possibilities" aria-labelledby="possibilities-title">
       <div class="section-intro">
-        <h2 id="possibilities-title">Was noch <em>geht.</em></h2>
-        <p>Wir setzen dort an, wo in deinem Betrieb regelmäßig Arbeit liegen bleibt oder Daten von Hand übertragen werden.</p>
+        <h2 id="possibilities-title">Mehr <em>Möglichkeiten.</em></h2>
+        <p>Deine Software kann mehr, wenn die richtigen Daten zur richtigen Zeit ankommen. Hier findest du sechs Möglichkeiten dafür.</p>
       </div>
       <ul class="automation-cards">
-        {possibilities.map(({icon: Icon, title, body}) => (
-          <li><Icon size={22} stroke-width={1.75} aria-hidden="true" /><div><h3>{title}</h3><p>{body}</p></div></li>
+        {possibilities.map(({icon: Icon, title, body}, i) => (
+          <li><Icon size={22} stroke-width={1.75} aria-hidden="true" /><div><h3><a href={topicPath(extras[i])} aria-label={topics[extras[i]].label}>{title}<ArrowUpRight size={17} aria-hidden="true"/></a></h3><p>{body}</p></div></li>
         ))}
       </ul>
     </section>
@@ -72,7 +84,13 @@ const possibilities = [
       </div>
     </section>
 
-    <section class="automation-section shell" aria-labelledby="custom-title">
+    <TopicFAQ questions={[
+      ['Mit welchem Ablauf lohnt sich der Einstieg?', 'Such dir eine Aufgabe, die im Betrieb oft liegen bleibt. Wenn du etwa jede Anfrage von Hand in eine Tabelle überträgst, können wir diesen einen Schritt zuerst prüfen. Wie häufig er vorkommt und wie viele Ausnahmen es gibt, entscheidet mit über den Aufwand.'],
+      ['Brauchen wir für die Simulationen eigene Daten?', 'Nein. Die acht Beispiele laufen direkt im Browser. Du kannst einen Schritt auswählen, den Ablauf starten oder ihn wiederholen. Dabei geht keine Nachricht an deine Kunden.'],
+      ['Was sollte ich zum ersten Gespräch mitbringen?', 'Beschreibe einen typischen Vorgang vom Eingang bis zum Ergebnis und sag mir, welche Programme beteiligt sind. Ein Beispiel ohne Kundendaten reicht aus. Hilfreich ist auch ein Fall, bei dem dein Team heute selbst entscheiden muss.']
+    ]}/>
+
+    <section class="shell hub-offer" aria-labelledby="custom-title">
       <div class="automation-offer">
         <div>
           <p class="eyebrow"><span aria-hidden="true"></span> Custom-Tarif · {custom.name}</p>

@@ -5,6 +5,11 @@ import {
   Send, SlidersHorizontal, Star, Tag, Workflow as WorkflowIcon
 } from '@lucide/astro';
 import { workflows } from '../lib/workflows';
+import { topicPath } from '../lib/site-paths';
+
+interface Props { only?: string }
+const { only } = Astro.props;
+const visible = only ? workflows.filter(w => w.id === only) : workflows;
 
 const icons = {
   form: ClipboardList, database: Database, tag: Tag, send: Send, message: MessageSquare,
@@ -12,13 +17,13 @@ const icons = {
   search: FileSearch, bell: Bell, calendar: CalendarDays, mail: Mail, star: Star
 };
 ---
-<section class="automation-section shell" id="workflows" aria-labelledby="workflow-title" data-workflow-explorer>
+<section class:list={["automation-section", "shell", { "single-flow": only }]} id="workflows" aria-labelledby="workflow-title" data-workflow-explorer>
   <div class="section-intro">
-    <h2 id="workflow-title">So läuft <em>das.</em></h2>
-    <p>Wähle einen Ablauf und klicke auf einen Schritt, um zu sehen, was dahintersteckt.</p>
+    <h2 id="workflow-title">{only ? <>Ablauf <em>ausprobieren.</em></> : <>So läuft <em>das.</em></>}</h2>
+    <p>{only ? 'Wähle einen Schritt oder starte die Simulation mit Beispieldaten.' : 'Wähle einen Ablauf und klicke auf einen Schritt, um zu sehen, was dahintersteckt.'}</p>
   </div>
   <div class="flow-explorer">
-    <div class="flow-picker">
+    {!only && <div class="flow-picker">
       <p class="flow-picker-label" id="flow-picker-label">Workflows</p>
       <div class="flow-choices" role="group" aria-labelledby="flow-picker-label">
         {workflows.map((workflow, index) => (
@@ -35,16 +40,17 @@ const icons = {
         </select>
         <ChevronDown size={17} aria-hidden="true" />
       </label>
-    </div>
+    </div>}
     <p class="sr-only" role="status" data-flow-selection></p>
     <div class="flow-panels">
-      {workflows.map((workflow, index) => (
+      {visible.map((workflow, index) => (
         <article class="flow-panel" id={'flow-' + workflow.id} data-workflow-panel={workflow.id}
           aria-labelledby={'flow-title-' + workflow.id} hidden={index > 0}>
           <div class="flow-panel-heading">
             <div>
               <h3 id={'flow-title-' + workflow.id}>{workflow.title}</h3>
               <p>{workflow.description}</p>
+              {!only && <a class="flow-link" href={topicPath(workflow.id)}>{workflow.title} im Detail <ArrowRight size={15} aria-hidden="true" /></a>}
             </div>
             <span class="flow-demo"><WorkflowIcon size={15} aria-hidden="true" /> Simulation</span>
           </div>
@@ -66,6 +72,12 @@ const icons = {
               })}
             </ol>
           </div>
+          <div class="flow-controls">
+            <button type="button" class="button primary flow-simulate" data-flow-simulate>
+              <Play size={16} aria-hidden="true" /><span data-flow-action>Workflow simulieren</span>
+            </button>
+            <p class="flow-status" role="status" data-flow-status>Bereit zur Simulation</p>
+          </div>
           <div class="flow-content">
             <div class="flow-explanation" data-flow-explanation aria-live="polite">
               {workflow.steps.map((step, stepIndex) => (
@@ -82,12 +94,6 @@ const icons = {
                 {workflow.benefits.map(benefit => <li><Check size={16} aria-hidden="true" />{benefit}</li>)}
               </ul>
             </div>
-          </div>
-          <div class="flow-controls">
-            <button type="button" class="button primary flow-simulate" data-flow-simulate>
-              <Play size={16} aria-hidden="true" /><span data-flow-action>Workflow simulieren</span>
-            </button>
-            <p class="flow-status" role="status" data-flow-status>Bereit zur Simulation</p>
           </div>
           <details class="flow-technical">
             <summary><SlidersHorizontal size={17} aria-hidden="true" /> Technische Details und Integrationen <ChevronDown size={17} aria-hidden="true" /></summary>

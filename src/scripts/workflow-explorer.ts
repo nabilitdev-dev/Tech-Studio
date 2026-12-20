@@ -1,5 +1,5 @@
 const explorer = document.querySelector<HTMLElement>('[data-workflow-explorer]')!;
-const select = explorer.querySelector<HTMLSelectElement>('[data-workflow-select]')!;
+const select = explorer.querySelector<HTMLSelectElement>('[data-workflow-select]');
 const selectionStatus = explorer.querySelector<HTMLElement>('[data-flow-selection]')!;
 const choices = [...explorer.querySelectorAll<HTMLButtonElement>('[data-workflow-choice]')];
 const panels = new Map(
@@ -9,11 +9,11 @@ const panels = new Map(
   })
 );
 
-let selected = select.value;
+let selected = select?.value;
 
 function showWorkflow(id: string) {
   const panel = panels.get(id);
-  if (!panel || id === selected) return;
+  if (!select || !selected || !panel || id === selected) return;
   const previous = panels.get(selected)!;
   previous.reset();
   previous.element.hidden = true;
@@ -25,7 +25,7 @@ function showWorkflow(id: string) {
 }
 
 for (const choice of choices) choice.addEventListener('click', () => showWorkflow(choice.dataset.workflowChoice!));
-select.addEventListener('change', () => showWorkflow(select.value));
+select?.addEventListener('change', () => showWorkflow(select.value));
 explorer.dataset.ready = '';
 
 function setupPanel(element: HTMLElement) {
@@ -33,15 +33,21 @@ function setupPanel(element: HTMLElement) {
   const steps = [...element.querySelectorAll<HTMLElement>('[data-flow-step]')];
   const details = [...element.querySelectorAll<HTMLElement>('[data-flow-detail]')];
   const simulate = element.querySelector<HTMLButtonElement>('[data-flow-simulate]')!;
+  const canvas = element.querySelector<HTMLElement>('.flow-canvas')!;
   const action = simulate.querySelector<HTMLElement>('[data-flow-action]')!;
   const status = element.querySelector<HTMLElement>('[data-flow-status]')!;
   const title = element.querySelector('h3')!.textContent!.trim();
   let timer: number | undefined;
 
+  function showStep(index: number) {
+    nodes.forEach((item, current) => item.setAttribute('aria-pressed', String(current === index)));
+    details.forEach((detail, current) => { detail.hidden = index !== current; });
+  }
+
   nodes.forEach((node, index) => {
     node.addEventListener('click', () => {
-      nodes.forEach((item, current) => item.setAttribute('aria-pressed', String(current === index)));
-      details.forEach((detail, current) => { detail.hidden = index !== current; });
+      if (timer !== undefined) reset('Simulation gestoppt.');
+      showStep(index);
     });
   });
 
@@ -69,6 +75,7 @@ function setupPanel(element: HTMLElement) {
     }
 
     steps[index].dataset.state = 'active';
+    showStep(index);
     nodes[index].setAttribute('aria-current', 'step');
     status.textContent = `Schritt ${index + 1} von ${steps.length} – ${nodes[index].textContent!.trim()}`;
     timer = window.setTimeout(() => runStep(index + 1), 800);
@@ -80,6 +87,7 @@ function setupPanel(element: HTMLElement) {
       return;
     }
     reset();
+    canvas.scrollIntoView({ block: 'nearest' });
     action.textContent = 'Simulation stoppen';
     runStep(0);
   });

@@ -1,0 +1,24 @@
+---
+import Layout from '../../components/Layout.astro';
+import Branches from '../../components/branchen/Branches.astro';
+import { industries } from '../../lib/branchen';
+import { branchesPath, branchPath, publicURL } from '../../lib/site-paths';
+
+const title = 'Webdesign für deine Branche – Beispiele von Amin Studio';
+const description = 'Sieben Beispiele aus dem Handwerk zeigen, wie deine Website Anfragen und Beratung erleichtert. Auch für andere Branchen kannst du dein Projekt anfragen.';
+const directory = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title, description, url: publicURL(branchesPath, Astro.site),
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: industries.map(({ slug, label }, index) => ({
+      '@type': 'ListItem', position: index + 1, name: label, url: publicURL(branchPath(slug), Astro.site)
+    }))
+  }
+};
+---
+<Layout section="branches" title={title} description={description}>
+  <main id="inhalt"><Branches/></main>
+  <script type="application/ld+json" set:html={JSON.stringify(directory).replace(/</g, '\\u003c')} />
+</Layout>

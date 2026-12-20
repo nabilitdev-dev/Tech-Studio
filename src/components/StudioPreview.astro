@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowUpRight, ChevronDown, ChevronRight, Frame, Image as ImageIcon, Layers, Menu, Monitor,
+  Mountain, MousePointer2, PanelTop, RectangleHorizontal, Smartphone, Type
+} from '@lucide/astro';
+import mountain from '../assets/nordgrat.png';
+---
+<figure class="shell design-scene" aria-label="Beispielentwurf einer Website für Bergtouren">
+  <div class="editor" data-view="desktop">
+    <div class="editor-bar">
+      <div class="editor-file" aria-hidden="true">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="project-name">Nordgrat <ChevronRight size={13}/></span><span class="page-name">Startseite</span>
+      </div>
+      <div class="viewport-control" data-viewport hidden role="group" aria-label="Vorschauformat">
+        <button type="button" data-mode="desktop" aria-label="Desktopvorschau" title="Desktopvorschau" aria-pressed="true"><Monitor size={16} aria-hidden="true" /></button>
+        <button type="button" data-mode="mobile" aria-label="Mobilvorschau" title="Mobilvorschau" aria-pressed="false"><Smartphone size={16} aria-hidden="true" /></button>
+      </div>
+      <span class="draft-label" aria-hidden="true">Beispielentwurf</span>
+    </div>
+    <div class="workspace" aria-hidden="true">
+      <div class="layers">
+        <div class="layer-title">Ebenen <Layers size={15}/></div>
+        <div class="layer-root"><ChevronDown size={13}/><Frame/>Startseite</div>
+        <div><PanelTop/>Navigation</div>
+        <div><Frame/>Hero</div>
+        <div class="layer-child selected"><Type/>Hoch hinaus.</div>
+        <div class="layer-child"><RectangleHorizontal/>Button</div>
+        <div class="layer-child"><ImageIcon/>Panorama</div>
+      </div>
+      <div class="artboard">
+        <div class="mock-page">
+          <Image src={mountain} widths={[480, 800, 1152, 1600, 1942]} width={1942} height={809}
+            sizes="(max-width: 860px) 100vw, (max-width: 1280px) 75vw, 950px"
+            format="webp" quality={84} loading="eager" fetchpriority="high" alt="" />
+          <div class="mock-nav">
+            <span class="mock-logo"><Mountain size={23} stroke-width={2.2} /> Nordgrat</span>
+            <span class="mock-links">Touren　 Über uns　 Kontakt</span><Menu size={17} />
+          </div>
+          <div class="mock-copy">
+            <div class="art-selection">
+              Hoch hinaus.
+              <i></i><i></i><i></i><i></i>
+              <span class="canvas-cursor"><MousePointer2 size={26} fill="currentColor" stroke="white" stroke-width={1.3}/><span>Amin</span></span>
+            </div>
+            <span class="mock-action">Touren entdecken <ArrowUpRight size={14}/></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>

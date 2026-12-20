@@ -1,6 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import Inquiry from '../../components/Inquiry.astro';
+import { siteBase } from '../../lib/site-paths';
 import { readInquiry, validInquiry, sendInquiry } from '../../lib/send-inquiry';
 export const prerender = false;
 if (Astro.request.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST'}});
@@ -29,5 +30,5 @@ if (Astro.request.headers.get('Accept')?.includes('application/json')) {
 Astro.response.status = status;
 ---
 <Layout title="Projektanfrage – Amin Studio"><main id="inhalt">
-  {status === 200 ? <div class="shell result"><h1>Vielen <em>Dank.</em></h1><p>{message}</p><a class="button primary" href="/">Zur Startseite</a></div> : <Inquiry {...values} error={message}/>}
+  {status === 200 ? <div class="shell result"><h1>Vielen <em>Dank.</em></h1><p>{message}</p><a class="button primary" href={siteBase + '/'}>Zur Startseite</a></div> : <Inquiry {...values} error={message}/>}
 </main></Layout>

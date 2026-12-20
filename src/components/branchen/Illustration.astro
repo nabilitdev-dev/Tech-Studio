@@ -1,0 +1,227 @@
+---
+import type { IndustrySlug } from '../../lib/branchen';
+
+interface Props { slug?: IndustrySlug }
+const { slug } = Astro.props;
+const range = (n: number) => Array.from({ length:n }, (_, i) => i);
+---
+<div class="illustration" aria-hidden="true">
+<svg viewBox="0 0 520 390" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="top" x2="1" y2="1">
+      <stop stop-color="#565d74"/><stop offset=".44" stop-color="#282d3c"/><stop offset="1" stop-color="#151822"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".42" y2="1">
+      <stop stop-color="#363d54"/><stop offset="1" stop-color="#10121b"/>
+    </linearGradient>
+    <linearGradient id="side" x2="1" y2=".52">
+      <stop stop-color="#121522"/><stop offset=".74" stop-color="#212637"/><stop offset="1" stop-color="#0d0f18"/>
+    </linearGradient>
+    <linearGradient id="lit" x1="0" x2=".81" y1="0" y2="1">
+      <stop stop-color="#d0deff"/><stop offset=".18" stop-color="#849dff"/><stop offset=".56" stop-color="#536cdb"/><stop offset="1" stop-color="#1c2a62"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".92" y2=".86">
+      <stop stop-color="#889eff" stop-opacity=".85"/><stop offset=".32" stop-color="#475aad" stop-opacity=".6"/>
+      <stop offset=".72" stop-color="#202852" stop-opacity=".7"/><stop offset="1" stop-color="#7c92f8" stop-opacity=".37"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".86" fill="#c7d4ff" fill-opacity=".29"/></pattern>
+    <radialGradient id="falloff"><stop stop-color="#fff"/><stop offset=".56" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="vignette"><rect width="520" height="390" fill="url(#falloff)"/></mask>
+    <pattern id="solar-cell" width="31" height="32" patternUnits="userSpaceOnUse">
+      <path d="M4 1H27L30 4V28L27 31H4L1 28V4Z" fill="#0b194b" fill-opacity=".54" stroke="#afc7ff" stroke-width=".76"/>
+      <path d="M8 1V31M16 1V31M24 1V31" stroke="#aabeff" stroke-opacity=".44" stroke-width=".62"/>
+    </pattern>
+    <pattern id="ribbing" width="5" height="10" patternUnits="userSpaceOnUse">
+      <path d="M1 0V10" stroke="#a1b0d5" stroke-width=".7" opacity=".58"/>
+    </pattern>
+    <g id="pin"><circle r="10" fill="#7892ff" fill-opacity=".25"/><circle r="4" fill="#a5baff" stroke="#eef4ff"/></g>
+  </defs>
+  <g mask="url(#vignette)">
+    <rect width="520" height="390" fill="url(#dots)"/>
+    <g stroke="#a3b6ff" stroke-opacity=".13" stroke-width=".8">
+      {range(14).map(i => <path d={'M0 '+(70+i*26)+'l520 -260M0 '+(-190+i*26)+'l520 260'}/>)}
+    </g>
+    <path d="M260 4V388M88 0V390M432 0V390M0 195H520" stroke="#bbcaff" stroke-opacity=".28" stroke-dasharray="3 5"/>
+  </g>
+  <g stroke="#959fbf" stroke-width="1">
+    {(!slug || slug === 'elektriker') && <g data-plate="elektriker" class="shown">
+      <path d="M75 212 285 316 449 230 239 126Z" fill="#0c0f1a" fill-opacity=".8" stroke-opacity=".5"/>
+      {[0,1,2].map(n => <g transform={'translate('+(n*95)+' '+(n*46)+')'}>
+        <path d="M99 213 226 150V70L99 197Z" fill="#0f121c" stroke="#626e8a"/>
+        <path d="M107 203 216 147V95Z" fill="#15192c" stroke="#303850"/>
+        <path d="M97 211 228 145V78M155 181V151" stroke="#9eacd2" stroke-width="3"/>
+      </g>)}
+      <path d="M75 175 290 279V289L75 185Z" fill="url(#top)"/>
+      <path d="M290 279 434 139V149L290 289Z" fill="url(#side)"/>
+      <g transform="matrix(.867 .42 -.75 .73 219 35)">
+        <rect width="248" height="192" fill="url(#lit)" stroke="#d7e3ff" stroke-width="2.6"/>
+        <rect width="248" height="192" fill="url(#solar-cell)"/>
+        <path d="M124 0V192M0 96H248M0 192H248" stroke="#dfe8ff" stroke-width="2.7"/>
+        <path d="M0 26 132 192H168L16 0H0ZM35 0 184 192H194L45 0Z" fill="#fff" opacity=".11" stroke="none"/>
+      </g>
+      <path d="M73 221V250L282 352V322M286 349 450 266V229M437 121 248 30" stroke-dasharray="3 6" opacity=".48"/>
+      <path d="M360 127 413 74H481M168 176 98 105H42" stroke="#91a8f4" stroke-opacity=".76"/>
+      <use href="#pin" x="360" y="127"/><use href="#pin" x="168" y="176"/>
+      <path d="M182 263Q196 301 167 314L136 329Q107 339 94 310" stroke="#354d9c" stroke-width="5"/>
+      <path d="M182 262Q196 300 167 313L136 328Q107 338 94 309" stroke="#afc7ff" stroke-width="1.5"/>
+      <g transform="matrix(.93 .46 0 1 77 259)">
+        <rect x="4" y="-6" width="36" height="50" rx="8" fill="url(#top)"/>
+        <rect width="36" height="50" rx="8" fill="url(#side)"/>
+        <path d="M20 9 10 26H18L15 39 27 21H18Z" fill="#92abff" stroke="#e0e9ff"/>
+      </g>
+    </g>}
+    {(!slug || slug === 'shk') && <g data-plate="shk" class:list={{shown:!!slug}}>
+      <path d="M57 247 326 371 460 304 191 180Z" fill="#10131e" stroke-opacity=".54"/>
+      <path d="M103 265V98L392 233V368" stroke-dasharray="4 5" opacity=".5"/>
+      <path d="M134 225V306L210 343M339 317 302 336V358" stroke="#161c33" stroke-width="16"/>
+      <path d="M134 225V306L210 343M339 317 302 336V358" stroke="#7789ce" stroke-width="9"/>
+      <path d="M132 225V306L208 343M337 317 300 336V358" stroke="#d1dcff" stroke-width="2.2"/>
+      <g transform="matrix(1 .46 0 1 115 56)">
+        <path d="M0 0 46 -44H267L221 0Z" fill="url(#top)"/>
+        <path d="M221 0 267 -44V122L221 166Z" fill="url(#side)"/>
+        <rect width="221" height="166" fill="url(#face)"/>
+        {range(22).map(i => <path d={'M'+(7+i*9.6)+' -6l32 -31'} stroke="#0c0e18" stroke-width="4"/>)}
+        {range(14).map(i => <g transform={'translate('+(i*15.3+3)+' 4)'}>
+          <rect y="0" width="14" height="158" rx="6" fill={i === 6 ? 'url(#lit)' : 'url(#face)'} stroke={i === 6 ? '#b9cbff' : '#606984'}/>
+          <path d="M4 6V151" stroke="#e8ecff" stroke-opacity=".4"/>
+        </g>)}
+        <path d="M233 -3 256 -25V118L233 140Z" fill="url(#ribbing)" stroke-opacity=".44"/>
+        <path d="M0 0H220" stroke="#cddaff"/>
+      </g>
+      <path d="M377 154 430 129V178L377 198Z" fill="url(#side)"/>
+      <ellipse cx="432" cy="153" rx="19" ry="25" fill="url(#top)" transform="rotate(-16 432 153)"/>
+      <ellipse cx="432" cy="153" rx="14" ry="19" fill="#14192c" transform="rotate(-16 432 153)"/>
+      <path d="M398 144 399 183M407 141 408 180M389 148 390 187" stroke="#c4cced"/>
+      <path d="M217 172 295 91H392M133 296 79 296 52 269" stroke="#8fa7ef"/>
+      <use href="#pin" x="217" y="172"/><use href="#pin" x="133" y="296"/>
+    </g>}
+    {(!slug || slug === 'dachdecker') && <g data-plate="dachdecker" class:list={{shown:!!slug}}>
+      <path d="M79 273V150M258 344V214M441 257V130M266 170V46" stroke-dasharray="3 6" opacity=".6"/>
+      {[98,66,34,0].map((dy,i) => <g transform={'translate(0 '+dy+')'}>
+        <path d="M79 151 262 35 441 124 259 241Z" fill={i === 2 ? 'url(#lit)' : 'url(#top)'} stroke="#b2c2f4"/>
+        <path d="M79 151 259 241V252L79 162Z" fill={i === 2 ? '#465db6' : 'url(#face)'}/>
+        <path d="M259 241 441 124V135L259 252Z" fill={i === 2 ? '#233578' : 'url(#side)'}/>
+        {i === 0 && range(9).map(n => <path d={'M'+(79+20*n)+' '+(151+10*n)+'l183 -116'} stroke-width="3" stroke="#707d9e"/>)}
+        {i === 2 && <path d="M80 151 259 241 440 124" stroke="#c3ccff" stroke-width="2"/>}
+        {i === 3 && <g transform="matrix(1 .5 -.7625 .483 262 35)">
+          {range(6).map(row => range(8).map(col => <g transform={'translate('+(col*22.38)+' '+(row*40)+')'}>
+            <path d="M0 0H22V35Q22 45 11 45T0 35Z" fill="url(#face)" stroke="#9aa7cf"/>
+            <path d="M5 2V34Q5 40 11 40" stroke="#68748f" stroke-width="2"/>
+          </g>))}
+        </g>}
+      </g>)}
+      <path d="M264 240 447 124M259 252V354" stroke="#d8e0ff"/>
+      <path d="M350 216 403 269H478M156 112 102 58H48" stroke="#a1b5ff"/>
+      <use href="#pin" x="350" y="216"/><use href="#pin" x="156" y="112"/>
+    </g>}
+    {(!slug || slug === 'maler') && <g data-plate="maler" class:list={{shown:!!slug}}>
+      <g transform="translate(259 297) scale(1 .9)">
+        {['#43475c','#6a7394','#6a84b5','#8f9bd9','#839df4','#667fe2','#5a69c1','#525691','#424365'].map((color, i) =>
+          <g transform={'rotate('+(i*15-60)+')'}>
+            <rect x="-32" y="-260" width="64" height="300" rx="6" fill="#080b17" stroke="#30374d" transform="translate(0 5)"/>
+            <rect x="-32" y="-260" width="64" height="300" rx="6" fill="url(#face)"/>
+            <rect x="-29" y="-257" width="58" height="208" rx="3" fill={color} stroke="none"/>
+            {range(5).map(j => <g transform={'translate(0 '+(j*42-257)+')'}>
+              <rect x="-29" width="58" height="41" fill={j < 2 ? 'white' : '#04071c'} fill-opacity={Math.abs(j-2)*.24} stroke="none"/>
+              <path d="M-29 41H29" stroke="#eef1ff" stroke-opacity=".65"/>
+            </g>)}
+            <path d="M-24 -35H17M-24 -28H4" opacity=".7"/>
+          </g>
+        )}
+        <circle r="17" fill="#0e101c" stroke="#9aa6c9"/><circle r="12" fill="url(#top)" stroke="#d3d9ee"/>
+        <path d="M-5 5 5 -5" stroke-width="2.2" stroke="#10121c"/>
+      </g>
+      <path d="M259 134 342 52H455M123 245H43" stroke="#acbbff"/>
+      <use href="#pin" x="259" y="134"/><use href="#pin" x="123" y="245"/>
+    </g>}
+    {(!slug || slug === 'fensterbau') && <g data-plate="fensterbau" class:list={{shown:!!slug}}>
+      <path d="M75 132 272 27M75 360 272 256M234 148 440 48M234 377 440 275" stroke-dasharray="4 6" opacity=".6"/>
+      {[0,1,2,3].map(i => <g transform={'matrix(1 .42 0 1 '+(235-i*46)+' '+(34+i*22)+')'}>
+        {(i === 0 || i === 3) ? <g>
+          <path d="M0 0 15 -14H177L162 0Z" fill="url(#top)"/>
+          <path d="M162 0 177 -14V205L162 220Z" fill="url(#side)"/>
+          <path fill-rule="evenodd" d="M0 0H162V220H0Z M13 13V207H149V13Z" fill="url(#face)" stroke="#d7ddf1"/>
+          <path d="M13 13 27 1V193L13 207Z" fill="url(#side)"/>
+          <path d="M13 207 27 193H149V207Z" fill="url(#top)"/>
+          <path d="M5 5H157V215H5Z" stroke="#6f7689"/>
+          {i === 3 && <g>
+            <path d="M146 98h9v24h-9z" fill="#c1c7d7"/>
+            <path d="M148 110 133 119V146" stroke-width="7" stroke="#575b72"/>
+            <path d="M148 109 132 118V146" stroke-width="3" stroke="#ebeeff"/>
+          </g>}
+        </g> : <g>
+          <path d="M6 6H156V212H6Z" fill="url(#glass)" stroke="#acbfff" stroke-width="1.7"/>
+          <path d="M6 130 103 6H121L6 155ZM6 165 129 6H137L6 175Z" stroke="none" fill="#cedcff" fill-opacity=".12"/>
+          <path d="M156 212 160 209V2L156 6Z" fill="#93b5ff"/>
+        </g>}
+      </g>)}
+      <path d="M137 239 64 165H32M345 167 420 93H481" stroke="#a1b5ff"/>
+      <use href="#pin" x="137" y="239"/><use href="#pin" x="345" y="167"/>
+    </g>}
+    {(!slug || slug === 'galabau') && <g data-plate="galabau" class:list={{shown:!!slug}}>
+      <path d="M51 235 262 132 469 235 259 340Z" fill="url(#top)"/>
+      <path d="M51 235 259 340V361L51 256Z" fill="url(#face)"/>
+      <path d="M259 340 469 235V256L259 361Z" fill="url(#side)"/>
+      <g transform="matrix(.86 .43 -.86 .43 262 132)">
+        {range(8).map(i => <rect x={i*30} width="29" height="119" fill="url(#face)" stroke="#697390"/>)}
+        {range(4).map(i => <rect x={i*31+105} y="128" width="25" height="106" fill="url(#glass)" stroke="#adbeff"/>)}
+        <path d="M0 121H240V240H0Z" stroke="#b3c5ff" stroke-width="1.7"/>
+        {range(11).map(i => <path d={'M'+(20+i*6)+' 234q-17 -41 7 -90'} stroke-width="2.5" stroke="#738099"/>)}
+      </g>
+      <g transform="translate(165 222)">
+        <path d="M0 0V-138M0 -46 -45 -83M0 -70 43 -114M0 -110 -20 -159" stroke="#909fbf" stroke-width="5"/>
+        <ellipse rx="25" ry="12" stroke="#a8b8d7"/>
+        {[[6,-143,53],[-46,-111,48],[49,-98,49],[-3,-92,54]].map(([x,y,r]) => <g transform={'translate('+x+' '+y+')'}>
+          <circle r={r} fill="url(#face)" stroke="#91a2d4"/>
+          {[.2,.46,.74,.91].map(n => <ellipse rx={r*n} ry={r} stroke-opacity=".33"/>)}
+          {[-.62,-.3,0,.3,.62].map(n => <ellipse cy={n*r} rx={r*Math.sqrt(1-n*n)} ry={r*.26} stroke="#a2bcff" stroke-opacity=".5"/>)}
+        </g>)}
+      </g>
+      <g transform="translate(312 198)">
+        {[0,82].map(offset => <path transform={'translate('+offset+' '+offset*.49+')'} d="M-17 1V33L-10 37V5M10 -12V18L17 22V-9" fill="#202539"/>)}
+        <path d="M-34 -2 6 -22 117 32 77 52V60L-34 6Z" fill="url(#face)"/>
+        <path d="M77 52 117 32V40L77 60Z" fill="url(#side)"/>
+        <path d="M-34 -2 6 -22 117 32 77 52Z" fill="url(#top)" stroke="#b5c5ec"/>
+        <path d="M-21 -9 90 45M-8 -15 103 39"/>
+      </g>
+      <path d="M304 292 382 331H473M199 125 283 43H394" stroke="#a1b5ff"/>
+      <use href="#pin" x="304" y="292"/><use href="#pin" x="199" y="125"/>
+    </g>}
+    {(!slug || slug === 'kaeltetechnik') && <g data-plate="kaeltetechnik" class:list={{shown:!!slug}}>
+      <path d="M59 248 343 377 476 312 195 179Z" fill="#101321" stroke-opacity=".55"/>
+      <g transform="matrix(1 .44 0 1 77 83)">
+        {[22,207].map(x => <path transform={'translate('+x+' 0)'} d="M0 160H36V187H0ZM36 187 125 104V88L36 164Z" fill="url(#side)"/>)}
+        <path d="M0 0 89 -80H355L266 0Z" fill="url(#top)"/>
+        <path d="M266 0 355 -80V91L266 171Z" fill="url(#side)"/>
+        <path d="M276 3 344 -58V86L276 148Z" fill="url(#ribbing)"/>
+        <path d="M275 52 345 -11M275 106 345 43" stroke-width="3" stroke="#090c1a"/>
+        <rect width="266" height="171" rx="3" fill="url(#face)"/>
+        <path d="M193 0V171M0 1H265" stroke="#a8b6d2"/>
+        <rect x="208" y="16" width="43" height="20" rx="3" fill="#0c111f" stroke="#626e89"/>
+        <path d="M215 26H235" stroke="#abbeff" stroke-width="3"/>
+        <g transform="translate(96 86)">
+          <circle r="77" fill="#0b0e1a" stroke="#d2d7ee"/>
+          <circle r="71" stroke="#586789" stroke-width="3"/>
+          {range(5).map(i => <path transform={'rotate('+(72*i)+')'} d="M0 -5C-3 -17 -53 -40 -32 -55Q-11 -71 15 -60Q32 -51 9 -4Z" fill="url(#lit)" stroke="#99afff"/>)}
+          {range(10).map(i => <circle r={13+i*6} stroke="#adbbda" stroke-opacity=".54" stroke-width=".79"/>)}
+          {range(12).map(i => <path transform={'rotate('+(30*i)+')'} d="M0 0V70" stroke="#131a2d" stroke-width="2.1"/>)}
+          <circle r="13" fill="url(#top)"/>
+        </g>
+        {range(6).map(i => <path d={'M210 '+(128+i*5)+'h41'} stroke="#667190" stroke-width="1.5"/>)}
+        <path d="M16 -6H253L327 -72H90Z" stroke-opacity=".38"/>
+      </g>
+      <path d="M191 185 108 102H33M380 241 436 185H494" stroke="#a1b5ff"/>
+      <use href="#pin" x="191" y="185"/><use href="#pin" x="380" y="241"/>
+    </g>}
+  </g>
+</svg>
+</div>
+<style>
+  .illustration { position:relative; isolation:isolate; justify-self:center; width:100%; max-width:556px; aspect-ratio:520 / 390; pointer-events:none }
+  .illustration::before { content:''; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 50% 46%,#8297ff21 0%,transparent 69%) }
+  svg { width:100%; height:auto; display:block }
+  [data-plate] { opacity:0 }
+  [data-plate].shown { opacity:1 }
+  @media(prefers-reduced-motion:no-preference) { [data-plate] { transition:opacity .2s ease-out } }
+  @media(max-width:880px) { .illustration { max-width:430px } }
+</style>

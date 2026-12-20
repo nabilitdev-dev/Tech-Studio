@@ -1,0 +1,61 @@
+---
+import type { Story } from '../../lib/branchen/types';
+interface Props { section: Story }
+const { style, heading, intro, items, outro } = Astro.props.section;
+const List = style === 'steps' ? 'ol' : 'ul';
+---
+<section class:list={['story', 'shell', style]}>
+  <div class="story-heading">
+    {style === 'example' && <p class="eyebrow"><span aria-hidden="true"></span> Praxisbeispiel</p>}
+    <h2>{heading}</h2>
+  </div>
+  <div class="story-copy">
+    <p>{intro}</p>
+    {style === 'split' && outro && <p>{outro}</p>}
+  </div>
+  {items && <List class="entries" style={'--cols:' + items.length}>
+    {items.map(([name, text], i) => <li>
+      {style === 'steps' && <span class="step" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}
+      <h3>{name}</h3>
+      <p>{text}</p>
+    </li>)}
+  </List>}
+  {style !== 'split' && outro && <p class="outro">{outro}</p>}
+</section>
+<style>
+  .story { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); column-gap:8%; align-items:start; padding:min(var(--section),92px) 32px }
+  .story + .story { border-top:1px solid var(--line) }
+  .story h2 { font-size:clamp(30px,3.15vw,44px); line-height:1.1; max-width:24ch }
+  h3 { font-weight:530; line-height:1.28; font-size:clamp(18px,1.5vw,21px); letter-spacing:-.022em }
+  p:not(.eyebrow) { font-size:clamp(16px,1.24vw,17px); line-height:1.67; color:#b5bac5; text-wrap:pretty }
+  .story-copy p + p { margin-top:17px }
+  .entries { list-style:none; margin:0; padding:0; grid-column:1 / -1 }
+  .story .outro { grid-column:1 / -1; margin-top:34px; max-width:78ch; color:var(--body) }
+  .compare ul, .steps ol { margin-top:42px; display:grid; grid-template-columns:repeat(var(--cols), minmax(0,1fr)); gap:4% }
+  .compare li { border-top:1px solid #353945; padding-top:25px; position:relative }
+  .compare li::before { content:''; position:absolute; top:-1px; left:0; width:34px; height:1px; background:var(--blue); box-shadow:0 2px 12px #9caeff70 }
+  .entries p { margin-top:12px; font-size:16px }
+  .steps .step { font:13px/1.5 var(--mono); color:var(--blue); display:flex; align-items:center; gap:18px; margin-bottom:18px }
+  .steps .step::after { content:''; height:1px; flex:auto; background:linear-gradient(90deg, #6679c992, #23252a) }
+  .list .story-copy, .example .story-copy, .list .outro, .example .outro { grid-column:1; margin-top:22px }
+  .list ul, .example ul { grid-area:1 / 2 / span 4 / 3; align-self:center }
+  .list li + li, .example li + li { padding-top:19px; margin-top:19px; border-top:1px solid var(--edge) }
+  .list li p { margin-top:7px }
+  .example .eyebrow { margin-bottom:21px; color:var(--blue) }
+  .example ul { padding:clamp(22px,3vw,40px); border-radius:14px; border:1px solid var(--edge); box-shadow:0 1px #ffffff12 inset, 0 26px 58px #0004; background:linear-gradient(138deg, #1a1e2d, #0f1014 85%) }
+  .example h3 { font-size:14px; letter-spacing:0; color:var(--blue) }
+  .example li p { margin-top:6px; color:#e4e6ec }
+  @media(min-width:881px) {
+    .list, .example { grid-template-rows:auto auto auto 1fr }
+  }
+  @media(max-width:1100px) { .story { padding-inline:0; column-gap:5% } }
+  @media(max-width:880px) {
+    .story { display:block; padding-block:60px }
+    .story h2 { max-width:29ch; margin-bottom:20px }
+    .compare ul, .steps ol { grid-template-columns:1fr; gap:31px; margin-top:30px }
+    .compare li { padding-top:22px }
+    .list ul, .example ul { margin-top:27px }
+    .story .outro { margin-top:25px }
+    .steps .step { margin-bottom:10px }
+  }
+</style>

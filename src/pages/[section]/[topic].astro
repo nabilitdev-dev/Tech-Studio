@@ -1,0 +1,12 @@
+---
+import TopicPage from '../../components/TopicPage.astro';
+import { servicePages, processPages } from '../../lib/topics';
+
+export function getStaticPaths() {
+  return [
+    ...servicePages.map(topic => ({ params: { section: 'leistungen', topic } })),
+    ...processPages.map(topic => ({ params: { section: 'Automatisierung', topic } }))
+  ];
+}
+---
+<TopicPage id={Astro.params.topic} />

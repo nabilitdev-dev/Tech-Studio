@@ -1,0 +1,83 @@
+---
+import { ArrowUpRight, ArrowDown, ChevronRight } from '@lucide/astro';
+import Layout from '../../components/Layout.astro';
+import TopicFAQ from '../../components/TopicFAQ.astro';
+import Illustration from '../../components/branchen/Illustration.astro';
+import StorySection from '../../components/branchen/StorySection.astro';
+import { industries, type Industry } from '../../lib/branchen';
+import { branchesPath, siteBase, topicPath } from '../../lib/site-paths';
+import { topics } from '../../lib/topics';
+import { packages } from '../../lib/packages';
+import '../../styles/topic.css';
+
+export function getStaticPaths() {
+  return industries.map(industry => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+interface Props { industry: Industry }
+const { slug, label, copy, related } = Astro.props.industry;
+const contact = siteBase + '/?branche=' + slug + '#kontakt';
+---
+<Layout title={copy.title + ' – Amin Studio'} description={copy.description} section="branches"
+  service={copy.heading.join(' ')} inquiryHref={contact}>
+  <main class="topic trade" id="inhalt" data-branch={slug}>
+    <section class="hero topic-hero">
+      <div class="shell">
+        <nav class="crumbs" aria-label="Brotkrumennavigation">
+          <a href={siteBase + '/'}>Studio</a><ChevronRight size={13} aria-hidden="true"/>
+          <a href={branchesPath}>Branchen</a><ChevronRight size={13} aria-hidden="true"/>
+          <span aria-current="page">{label}</span>
+        </nav>
+        <div class="topic-grid">
+          <div class="topic-copy">
+            <p class="eyebrow"><span aria-hidden="true"></span>Webdesign im Abo · Deutschlandweit</p>
+            <h1>{copy.heading[0]} <em>{copy.heading[1]}</em></h1>
+            <p class="intro">{copy.lead}</p>
+            <div class="topic-actions">
+              <a class="button primary" href={contact}>Projekt besprechen <ArrowUpRight size={17} aria-hidden="true"/></a>
+              <a class="topic-secondary" href="#beispiele">Beispiele ansehen <ArrowDown size={16} aria-hidden="true"/></a>
+            </div>
+          </div>
+          <Illustration slug={slug}/>
+        </div>
+      </div>
+    </section>
+    <div id="beispiele">
+      {copy.sections.map(section => <StorySection section={section}/>)}
+    </div>
+    <TopicFAQ questions={copy.faq}/>
+    <div class="topic-close">
+      <div class="shell">
+        <p class="eyebrow">Website mit Hosting und Wartung ab {packages[0].price} € im Monat</p>
+        <h2>{copy.closing}</h2>
+        <div class="topic-actions">
+          <a class="button primary" href={contact}>Unverbindlich anfragen <ArrowUpRight size={17} aria-hidden="true"/></a>
+          <a class="topic-secondary" href={siteBase + '/#pakete'}>Pakete vergleichen <ChevronRight size={16} aria-hidden="true"/></a>
+        </div>
+      </div>
+    </div>
+    <nav class="shell topic-related" aria-label="Verwandte Themen">
+      <a href={branchesPath}>Branchenübersicht <ArrowUpRight size={18} aria-hidden="true"/></a>
+      {related.map(id => <a href={topicPath(id)}>{topics[id].label}<ArrowUpRight size={18} aria-hidden="true"/></a>)}
+    </nav>
+  </main>
+</Layout>
+<style>
+  .trade { hyphens:auto }
+  .trade .topic-grid { padding-block:clamp(36px,4.7vw,76px) clamp(60px,6.6vw,104px) }
+  .trade h1 { font-size:clamp(43px,4.48vw,66px); hyphens:manual }
+  .trade .topic-close h2 { max-width:24ch; font-size:clamp(32px,4.25vw,60px); line-height:1.1 }
+  .topic-close .eyebrow { justify-content:center; color:var(--blue) }
+  .topic-related a:first-child { padding-left:0; border-left:none; color:var(--muted) }
+  .topic-related a:first-child:hover { color:var(--blue) }
+  #beispiele { scroll-margin-top:calc(20px - min(var(--section), 92px)) }
+  @media (max-width:880px) {
+    .trade h1 { font-size:clamp(36px,7vw,56px) }
+    .trade .topic-grid { gap:24px; padding-block:44px 32px }
+  }
+  @media (max-width:520px) {
+    .trade .topic-grid { padding-top:34px }
+    .trade h1 { font-size:clamp(29px,8.5vw,43px) }
+    .trade[data-branch="galabau"] h1 { font-size:clamp(27px,8.1vw,41px) }
+    .trade .topic-close h2 { font-size:clamp(25px,7vw,36px) }
+  }
+</style>

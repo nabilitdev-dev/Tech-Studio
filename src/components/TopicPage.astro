@@ -1,0 +1,80 @@
+---
+import { ArrowDown, ArrowUpRight, ChevronRight, Play } from '@lucide/astro';
+import Layout from './Layout.astro';
+import TopicFAQ from './TopicFAQ.astro';
+import TopicScene from './TopicScene.astro';
+import WorkflowExplorer from './WorkflowExplorer.astro';
+import { automationPath, siteBase, topicPath } from '../lib/site-paths';
+import { planFor, processPages, topics } from '../lib/topics';
+import { workflows } from '../lib/workflows';
+import '../styles/automation.css';
+import '../styles/topic.css';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const topic = topics[id];
+const automation = processPages.includes(id);
+const workflow = workflows.some(w => w.id === id);
+const plan = planFor(id);
+const ask = siteBase + '/paket/' + plan.id + '/?thema=' + id + '#kontakt';
+const parent = automation ? automationPath + '/' : siteBase + '/#leistungen';
+const [situation, context, outcome] = topic.example;
+const title = topic.title + ' – Amin Studio';
+---
+<Layout title={title} description={topic.lead} section={automation ? 'automation' : 'services'} service={topic.label} inquiryHref={ask}>
+  <main id="inhalt" class="topic">
+    <section class="hero topic-hero">
+      <div class="shell">
+        <nav class="crumbs" aria-label="Brotkrumennavigation">
+          <a href={siteBase + '/'}>Studio</a><ChevronRight size={13} aria-hidden="true"/>
+          <a href={parent}>{automation ? 'Automatisierungen' : 'Leistungen'}</a>
+          <ChevronRight size={13} aria-hidden="true"/><span aria-current="page">{topic.label}</span>
+        </nav>
+        <div class="topic-grid">
+          <div class="topic-copy">
+            <p class="eyebrow"><span aria-hidden="true"></span>{topic.label} · München</p>
+            <h1>{topic.headline[0]} <em>{topic.headline[1]}</em></h1>
+            <p class="intro">{topic.lead}</p>
+            <div class="topic-actions">
+              <a class="button primary" href={ask}>Projekt besprechen <ArrowUpRight size={17} aria-hidden="true" /></a>
+              {workflow ?
+                <a class="topic-secondary" href="#workflows"><Play size={15} aria-hidden="true" /> Simulation ansehen</a> :
+                <a class="topic-secondary" href="#beispiel">Beispiel ansehen <ArrowDown size={16} aria-hidden="true" /></a>}
+            </div>
+          </div>
+          <TopicScene demo={topic.demo} />
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-case shell" id="beispiel" aria-labelledby="case-title">
+      <div class="case-main">
+        <div><p class="topic-note">Beispielszenario</p><h2 id="case-title">{situation}</h2></div>
+        <div class="case-copy"><p>{context}</p><p>{outcome}</p></div>
+      </div>
+      <div class="case-points">
+        {topic.points.map(([heading, body], i) => <div>
+          <span class="point-id" aria-hidden="true">0{i+1}</span>
+          <h3>{heading}</h3>
+          <p>{body}</p>
+        </div>)}
+      </div>
+    </section>
+    {workflow && <WorkflowExplorer only={id}/>}
+    <TopicFAQ questions={topic.faq}/>
+    <div class="topic-close">
+      <div class="shell">
+        <p class="topic-note">Paket {plan.name} · {plan.startingAt && 'ab '}{plan.price} € im Monat</p>
+        <h2>{topic.closing[0]}<br/><em>{topic.closing[1]}</em></h2>
+        <div class="topic-actions">
+          <a class="button primary" href={ask}>Unverbindlich anfragen <ArrowUpRight size={17} aria-hidden="true"/></a>
+          <a class="topic-secondary" href={siteBase + '/#pakete'}>Pakete vergleichen <ChevronRight size={16} aria-hidden="true"/></a>
+        </div>
+      </div>
+    </div>
+    <nav class="shell topic-related" aria-label="Verwandte Themen">
+      <p class="topic-note">Passt dazu</p>
+      {topic.related.map(slug => <a href={topicPath(slug)}>{topics[slug].label}<ArrowUpRight size={18} aria-hidden="true"/></a>)}
+    </nav>
+  </main>
+</Layout>

@@ -1,6 +1,22 @@
 # Amin Studio
 
-Deutschsprachige Webdesign-Landingpage mit Astro, TypeScript und nativem CSS.
+Deutschsprachige Website für Webdesign und Automatisierung im Raum München mit Astro, TypeScript und nativem CSS.
+
+## Leistungen und Automatisierungen
+
+Die Startseite verlinkt sieben Leistungen. Sechs haben eigene Seiten unter `/leistungen/`. Die siebte ist die bestehende Übersicht `/Automatisierung/` mit Links zu 14 Abläufen. Die 20 neuen Seiten beziehen ihre Texte, Beispiele, FAQ und Verweise aus `src/lib/topics.ts`. Die acht Simulationen verwenden auf Übersicht und Detailseiten dieselben Daten aus `src/lib/workflows.ts`.
+
+Die Paketzuordnung folgt der Reihenfolge im Preisvergleich. Die Projektanfrage übernimmt das Paket und bei aktivem JavaScript auch das gewählte Thema. Die Beispiele zeigen mögliche Abläufe. Der genaue Umfang der erweiterten Funktionen wird mit dem Betrieb vereinbart.
+
+## Branchen
+
+Die Übersicht unter `/branchen/` zeigt sieben Handwerksbranchen als Beispiele. „Andere Branche“ öffnet die Projektanfrage mit einem freien Feld für Branche und Vorhaben. Jede hat eine eigene Datei unter `src/lib/branchen/`. In `index.ts` stehen die Reihenfolge, die Verknüpfungen zu Leistungen und die Bezeichnungen für das Kontaktformular. Die Abschnitte einer Seite lassen sich einzeln als Fließtext, Vergleich, Beispiel, Liste oder Abfolge von Schritten anordnen.
+
+Die Projektanfrage führt mit `?branche=<slug>#kontakt` zur Startseite. Mit JavaScript wird ein passender Satz in das leere Textfeld eingetragen. Die Paketwahl bleibt offen. Die regionalen Seiten behalten den Raum München als Einzugsgebiet.
+
+Bei GitHub Pages übergibt der vorhandene Workflow `--site` und `--base`. Ohne diese Parameter verwenden Canonicals und `sitemap.xml` die Projektadresse auf GitHub Pages. Für eine eigene Domain beim Build `npm run build -- --site https://example.org` mit der tatsächlichen Domain ausführen. Die Sitemap enthält die Startseite, 21 Themen, die Branchenübersicht und sieben Branchenseiten.
+
+GitHub Pages liefert nur statische Dateien aus. Für den Formularversand ist der Node-Betrieb mit SMTP oder ein separat eingerichteter Formulardienst erforderlich.
 
 ## Lokal starten
 

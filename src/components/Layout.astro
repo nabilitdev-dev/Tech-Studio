@@ -1,23 +1,47 @@
 ---
 import Brand from './Brand.astro';
-import { ArrowUpRight, ArrowUp } from '@lucide/astro';
+import { ArrowUpRight, ArrowUp, Menu, X } from '@lucide/astro';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/site.css';
-import { automationPath, siteBase } from '../lib/site-paths';
-interface Props { title?: string; description?: string; home?: boolean }
+import { automationPath, branchesPath, siteBase, publicURL } from '../lib/site-paths';
+interface Props {
+  title?: string; description?: string; home?: boolean;
+  section?: 'services' | 'automation' | 'branches';
+  service?: string;
+  inquiryHref?: string;
+}
 const {
-  title = 'Amin Studio – Webdesign für deinen Betrieb',
-  description = 'Professionelles Webdesign für lokale Betriebe. Amin Studio gestaltet und betreut deine Website mit Hosting und Wartung ab 50 € im Monat.',
+  title = 'Amin Studio – Webdesign und Automatisierung in München',
+  description = 'Webdesign im Abo für Betriebe in München und Umgebung. Amin Studio betreut deine Website ab 50 € im Monat und verbindet deine Abläufe mit passenden Automatisierungen.',
+  section, service, inquiryHref,
   home = false
 } = Astro.props;
 const base = home ? '' : siteBase + '/';
-const automationPage = Astro.url.pathname.replace(/\/$/, '') === automationPath;
+const canonical = home || section ? publicURL(Astro.url.pathname, Astro.site) : undefined;
+const contact = inquiryHref ?? base + '#kontakt';
+const serviceInfo = service && canonical && {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service, description, url: canonical,
+  provider: { '@type': 'Organization', name: 'Amin Studio', url: publicURL(siteBase + '/', Astro.site) },
+  areaServed: section === 'branches' ? 'Deutschland' : 'München und Umgebung'
+};
 ---
 <!doctype html>
 <html lang="de" data-intro-key={home ? 'amin-studio:intro:v5' : undefined}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f8f2" />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {!home && !section && <meta name="robots" content="noindex,follow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {serviceInfo && <script type="application/ld+json" set:html={JSON.stringify(serviceInfo).replace(/</g, '\\u003c')} />}
     <link rel="icon" href={siteBase + '/mark.svg'} type="image/svg+xml" />
     <title>{title}</title>
     {home && <script is:inline>
@@ -34,18 +58,56 @@ const automationPage = Astro.url.pathname.replace(/\/$/, '') === automationPath;
   <body id="oben">
     <a class="skip" href="#inhalt">Zum Inhalt</a>
     <header class="masthead">
-      <div class="shell mast-inner">
+      <div class="mast-inner">
+        <span class="header-rule" aria-hidden="true"></span>
         <a class="brand-link" href={base + '#oben'} aria-label="Amin Studio – Startseite"><Brand /></a>
         <nav aria-label="Hauptnavigation">
-          <a class:list={['nav-link', { current: home }]} href={base + '#studio'}>Studio</a>
-          <a class="nav-link" href={base + '#pakete'}>Pakete</a>
-          <a class:list={['nav-link', 'automation-nav', { current: automationPage }]} href={automationPath} aria-current={automationPage ? 'page' : undefined}>Automatisierungen</a>
-          <a class="nav-cta" href={base + '#kontakt'} data-open-inquiry>Projekt anfragen <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <button type="button" class="nav-toggle" aria-label="Menü" aria-expanded="false" aria-controls="nav-links" hidden>
+            <Menu size={20} aria-hidden="true" /><X size={20} aria-hidden="true" />
+          </button>
+          <div class="nav-links" id="nav-links">
+            <a class="nav-link" href={base + '#studio'} aria-current={home ? 'location' : undefined}>Studio</a>
+            <a class="nav-link" href={base + '#leistungen'} aria-current={section === 'services' ? 'location' : undefined}>Leistungen</a>
+            <a class="nav-link" href={branchesPath} aria-current={section === 'branches' ? 'location' : undefined}>Branchen</a>
+            <a class="nav-link" href={base + '#pakete'}>Pakete</a>
+            <a class="nav-link" href={automationPath} aria-current={section === 'automation' ? 'location' : undefined}>Automatisierungen</a>
+          </div>
         </nav>
+        <a class="nav-cta" href={contact} data-open-inquiry>Projekt anfragen <ArrowUpRight size={15} stroke-width={1.8} aria-hidden="true" /></a>
       </div>
-      <span class="header-rule" aria-hidden="true"></span>
     </header>
+    <script>
+      const nav = document.querySelector<HTMLElement>('.masthead nav')!;
+      const toggle = nav.querySelector<HTMLButtonElement>('.nav-toggle')!;
+      const setMenu = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', event => {
+        if (!toggle.contains(event.target as Node)) setMenu(false);
+      });
+      nav.addEventListener('focusout', event => {
+        if (!nav.contains(event.relatedTarget as Node | null)) setMenu(false);
+      });
+      nav.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+    </script>
     <slot />
-    <footer><div class="shell footer-inner"><a class="brand-link" href={base + '#oben'} aria-label="Amin Studio – Startseite"><Brand small /></a><a href="#oben">Nach oben <ArrowUp size={15} aria-hidden="true"/></a></div></footer>
+    <footer>
+      <div class="shell footer-inner">
+        <a class="brand-link" href={base + '#oben'} aria-label="Amin Studio – Startseite"><Brand small /></a>
+        <nav aria-label="Fußzeile">
+          <a href={base + '#leistungen'}>Leistungen</a>
+          <a href={branchesPath}>Branchen</a>
+          <a href={base + '#pakete'}>Pakete</a>
+          <a href={automationPath}>Automatisierungen</a>
+          <a href={contact} data-open-inquiry>Kontakt</a>
+        </nav>
+        <a href="#oben">Nach oben <ArrowUp size={15} aria-hidden="true"/></a>
+      </div>
+    </footer>
   </body>
 </html>

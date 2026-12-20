@@ -9,10 +9,29 @@ const cursorTemplate = document.querySelector<HTMLTemplateElement>('#build-curso
 const frameTemplate = document.querySelector<HTMLTemplateElement>('#build-frame')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.28,.65,.25,1)';
-const inks = ['#3448e9', '#303340', '#694db8', '#245989', '#3d437f', '#3c676a', '#513c93'];
+const inks = ['#455ce7', '#496699', '#7651c3', '#286dab', '#5453ad', '#357374', '#6a49aa'];
 let running: Animation[] = [];
 let buildWidth = 0;
 let buildHeight = 0;
+
+// Keep the navigation marker on the section visible below the floating header.
+const pricing = document.querySelector<HTMLElement>('#pakete')!;
+const services = document.querySelector<HTMLElement>('#leistungen')!;
+const servicesLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="#leistungen"]')!;
+const studioLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="#studio"]')!;
+const pricingLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="#pakete"]')!;
+let currentLink: HTMLAnchorElement | null = studioLink;
+function updateNavigation() {
+  const { top, bottom } = pricing.getBoundingClientRect();
+  const marker = Math.min(innerHeight * .4, 280);
+  const active = services.getBoundingClientRect().top > marker ? studioLink
+    : top > marker ? servicesLink : bottom > marker ? pricingLink : null;
+  if (active === currentLink) return;
+  currentLink?.removeAttribute('aria-current');
+  active?.setAttribute('aria-current', 'location');
+  currentLink = active;
+}
+updateNavigation();
 
 viewControls.hidden = false;
 for (const button of viewControls.querySelectorAll<HTMLButtonElement>('button')) {
@@ -51,11 +70,12 @@ function collectTasks() {
       tasks.push({ element, label: label || element.textContent!.trim(), gesture, box, centerY });
     }
   }
-  add('.header-rule', 'Linie', 'sweep');
+  add('.header-rule', 'Glas', 'sweep');
   add('.masthead .brand-mark', 'Logo', 'place');
   add('.masthead .brand-name', 'Wortmarke', 'align');
   add('.masthead nav', 'Navigation', 'place');
-  add('.paper-grid', 'Raster', 'sweep');
+  add('.nav-cta', 'Kontakt', 'place');
+  add('.studio-art', 'Ebenen', 'sweep');
   add('.hero .eyebrow', 'Rubrik', 'place');
   add('#headline', 'Überschrift', 'align');
   add('.intro', 'Beschreibung', 'write');
@@ -64,7 +84,7 @@ function collectTasks() {
   add('.benefits', 'Leistungen', 'sweep');
   add('.pricing', 'Pakete', 'sweep');
   add('.inquiry', 'Anfrage', 'sweep');
-  add('footer', 'Fußzeile', 'sweep');
+  if (tasks.length < 14) add('footer', 'Fußzeile', 'sweep');
   return tasks;
 }
 
@@ -88,9 +108,12 @@ function animateTask({ task, start, end, lane }: Assignment<Task>) {
   let initial: Keyframe;
   let settled: Keyframe;
   if (gesture === 'place' || align) {
-    to = onScreen(box.left + Math.min(box.width * .78, 124), task.centerY);
+    to = align
+      ? onScreen(box.right - 5, box.bottom - 3)
+      : onScreen(box.left + Math.min(box.width * .78, 124), task.centerY);
     from = align ? onScreen(to.x - 5, to.y + 3) : onScreen(to.x + direction * (20 + Math.random() * 35), to.y + (Math.random() - .5) * 55);
-    initial = { translate: (from.x - to.x) + 'px ' + (from.y - to.y) + 'px' };
+    // Let the cursor fly in without moving the navigation's click targets.
+    initial = element.matches('.masthead nav, .nav-cta') ? {} : { translate: (from.x - to.x) + 'px ' + (from.y - to.y) + 'px' };
     settled = { translate: '0 0' };
   } else {
     const reverse = gesture === 'sweep' && direction < 0;
@@ -185,16 +208,23 @@ document.addEventListener('keydown', event => {
 });
 window.addEventListener('scroll', () => {
   if (window.scrollY > 2 && root.dataset.intro) finishBuild();
+  updateNavigation();
 }, { passive: true });
 window.addEventListener('wheel', interrupt, { passive: true });
 window.addEventListener('touchmove', interrupt, { passive: true });
 window.addEventListener('pagehide', finishBuild);
 window.addEventListener('resize', () => {
   if (root.dataset.intro === 'playing' && (root.clientWidth !== buildWidth || root.clientHeight !== buildHeight)) finishBuild();
+  updateNavigation();
 });
 reduced.addEventListener('change', () => { finishBuild(); updateReplay(); });
 
 if (root.dataset.intro === 'armed') {
-  if (window.scrollY > 0) finishBuild();
-  else buildPage();
+  // Measure the selection frames with the final typeface. The text is visible
+  // throughout and Layout's timeout still releases the page on slow networks.
+  void document.fonts.ready.then(() => {
+    if (root.dataset.intro !== 'armed') return;
+    if (window.scrollY > 0) finishBuild();
+    else buildPage();
+  });
 }

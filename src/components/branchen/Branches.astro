@@ -1,0 +1,71 @@
+---
+import { ArrowUpRight, Plus, Zap, Droplets, House, PaintRoller, PanelsTopLeft, Trees, Snowflake } from '@lucide/astro';
+import { industries } from '../../lib/branchen';
+import { branchPath, siteBase } from '../../lib/site-paths';
+import Illustration from './Illustration.astro';
+
+const icons = { elektriker: Zap, shk: Droplets, dachdecker: House, maler: PaintRoller,
+  fensterbau: PanelsTopLeft, galabau: Trees, kaeltetechnik: Snowflake };
+---
+<section class="shell industry-index" id="branchen" aria-labelledby="trades-title">
+  <div class="industry-intro">
+    <p class="eyebrow"><span aria-hidden="true"></span> Branchen</p>
+    <h1 id="trades-title">Webdesign für <em>deine Branche.</em></h1>
+    <p class="intro">Diese sieben Beispiele aus dem Handwerk zeigen, wie eine Website Kundenanfragen erleichtert. Ich gestalte auch Websites für andere Branchen.</p>
+    <Illustration/>
+  </div>
+  <ul>
+    {industries.map(({ slug, label, focus }) => {
+      const Icon = icons[slug];
+      return <li><a href={branchPath(slug)} data-industry={slug}>
+        <Icon size={22} stroke-width={1.6} aria-hidden="true"/>
+        <div>{label}<small>{focus}</small></div>
+        <ArrowUpRight size={18} aria-hidden="true"/>
+      </a></li>;
+    })}
+    <li class="other"><a href={siteBase + '/?branche=andere#kontakt'}>
+      <Plus size={22} stroke-width={1.6} aria-hidden="true"/>
+      <div>Andere Branche<small>Dein Website-Projekt anfragen</small></div>
+      <ArrowUpRight size={18} aria-hidden="true"/>
+    </a></li>
+  </ul>
+</section>
+<script>
+  const directory = document.querySelector<HTMLElement>('#branchen')!;
+  const links = directory.querySelectorAll<HTMLAnchorElement>('[data-industry]');
+  const plates = directory.querySelectorAll<SVGGElement>('[data-plate]');
+  for (const link of links) {
+    const preview = () => {
+      for (const plate of plates) plate.classList.toggle('shown', plate.dataset.plate === link.dataset.industry);
+    };
+    link.addEventListener('pointerenter', preview);
+    link.addEventListener('focus', preview);
+  }
+</script>
+<style>
+  .industry-index { padding:calc(var(--header-space) + clamp(32px,5vh,68px)) 32px 72px; display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center; min-height:100svh }
+  .industry-intro h1 { margin:20px 0; font-size:clamp(42px,4.6vw,64px) }
+  .industry-intro em { display:block }
+  .industry-intro .intro { max-width:44ch }
+  .industry-intro :global(.illustration) { max-width:425px; margin:18px 0 0 }
+  ul { padding:0; list-style:none }
+  li + li { border-top:1px solid var(--line) }
+  li a { display:flex; align-items:center; gap:18px; padding:clamp(13px,1.9vh,19px) 4px; font-size:clamp(17px,1.7vw,21px); letter-spacing:-.025em; font-weight:500; color:var(--body) }
+  small { display:block; font-size:14px; color:var(--muted); font-weight:420; margin-top:5px; line-height:1.45; letter-spacing:-.01em }
+  svg { color:var(--blue); flex:none }
+  li svg:last-child { color:var(--muted); margin-left:auto; transition:transform .2s }
+  a:is(:hover,:focus-visible) { color:white }
+  a:is(:hover,:focus-visible) svg:last-child { transform:translate(2px,-2px); color:var(--blue) }
+  li.other { border-top:0; margin-top:12px }
+  .other a { border:1px solid #a4b2ff36; border-radius:12px; padding:17px 18px; background:linear-gradient(115deg,#647cff1a,#ffffff03); box-shadow:inset 0 1px #ffffff0c }
+  .other a:is(:hover,:focus-visible) { border-color:#a4b2ff80; background-color:#647cff0d }
+  .other svg:last-child { color:var(--blue) }
+  @media(max-width:1100px) { .industry-index { padding-inline:0 } }
+  @media(max-width:880px) {
+    .industry-index { grid-template-columns:1fr; gap:26px }
+    .industry-intro :global(.illustration) { display:none }
+    .industry-intro h1 { font-size:clamp(33px,8.5vw,54px); margin-block:16px }
+    li a { padding-block:16px }
+  }
+  @media(max-width:520px) { li a { gap:13px } small { font-size:13px } }
+</style>
