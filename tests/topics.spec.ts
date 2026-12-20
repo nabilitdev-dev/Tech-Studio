@@ -29,8 +29,8 @@ test('Alle Themen sind ohne JavaScript erreichbar und haben eigene Inhalte', asy
     const links = new Set<string>();
     const sitemap = await (await page.request.get('/sitemap.xml')).text();
     const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
-    expect(urls).toHaveLength(30);
-    expect(new Set(urls).size).toBe(30);
+    expect(urls).toHaveLength(31);
+    expect(new Set(urls).size).toBe(31);
     expect(urls.every(url => url.startsWith('https://') && !url.includes('localhost'))).toBeTruthy();
     for (const path of ['/', '/branchen/', '/Automatisierung/', ...details, ...branches]) {
       const response = await page.goto(path);
@@ -57,8 +57,8 @@ test('Alle Themen sind ohne JavaScript erreichbar und haben eigene Inhalte', asy
       }
     }
     expect([titles.size, descriptions.size, headings.size]).toEqual([30,30,30]);
-    for (const link of links) expect(['/', '/branchen/', '/Automatisierung', '/Automatisierung/', ...details, ...branches,
-      '/paket/basic/', '/paket/business/', '/paket/individuell/']).toContain(link);
+    for (const link of links) expect(['/', '/branchen/', '/leistungen-und-preise/', '/Automatisierung', '/Automatisierung/', ...details, ...branches,
+      '/paket/basic/', '/paket/business/', '/paket/enterprise/']).toContain(link);
   } finally { await page.close(); }
 });
 

@@ -10,7 +10,7 @@ const { name = '', email = '', idea = '', paket = '', error = '' } = Astro.props
  <form action={siteBase + '/api/kontakt'} method="post" id="inquiry-form">
    <div class="fields"><label>Dein Name<input type="text" name="name" autocomplete="name" maxlength="100" required value={name}/></label>
    <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" maxlength="254" required value={email}/></label></div>
-   <div class="field"><label for="package-select">Paket</label><select name="paket" id="package-select"><option value="">Noch offen</option>{packages.map(p => <option value={p.id} selected={paket === p.id}>{p.name} · {p.startingAt ? 'ab ' : ''}{p.price} €/Monat</option>)}</select></div>
+   <div class="field"><label for="package-select">Paket</label><select name="paket" id="package-select"><option value="">Noch offen</option>{packages.map(p => <option value={p.id} selected={paket === p.id}>{p.name}{p.price === null ? ' · nach Vereinbarung' : ' · ' + p.price + ' €/Monat'}</option>)}</select></div>
    <label><span data-idea-label>Deine Projektidee</span><textarea name="idee" rows="3" maxlength="5000" required placeholder="Was möchtest du mit deiner Website erreichen?">{idea}</textarea></label>
    <button type="submit" class="button primary">Anfrage senden <ArrowUpRight size={17} aria-hidden="true"/></button>
    <p class="form-status" role="status" aria-live="polite" tabindex="-1">{error}</p>

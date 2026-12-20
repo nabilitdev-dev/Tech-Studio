@@ -64,7 +64,7 @@ const title = topic.title + ' – Amin Studio';
     <TopicFAQ questions={topic.faq}/>
     <div class="topic-close">
       <div class="shell">
-        <p class="topic-note">Paket {plan.name} · {plan.startingAt && 'ab '}{plan.price} € im Monat</p>
+        <p class="topic-note">Paket {plan.name} · {plan.price === null ? 'Preis nach Vereinbarung' : plan.price + ' € im Monat'}</p>
         <h2>{topic.closing[0]}<br/><em>{topic.closing[1]}</em></h2>
         <div class="topic-actions">
           <a class="button primary" href={ask}>Unverbindlich anfragen <ArrowUpRight size={17} aria-hidden="true"/></a>

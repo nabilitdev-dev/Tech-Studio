@@ -26,19 +26,29 @@ test.beforeAll(async () => {
 });
 test.afterAll(async () => { await new Promise<void>(resolve => smtp.close(resolve)); });
 
-test('Paketwahl, offene Anfrage und responsives Layout', async ({page}, testInfo) => {
+test('Paketwahl, offene Anfrage und responsives Layout', async ({page}) => {
   await page.goto('/');
-  const desktop = testInfo.project.name === 'Desktop';
-  await expect(page.getByRole('table')).toHaveCount(desktop ? 1 : 0);
-  await expect(page.locator('.tier-cards')).toBeVisible({visible:!desktop});
+  await expect(page.locator('.plan-card')).toHaveCount(3);
+  await expect(page.locator('.plan-card.business')).toContainText('120 €');
   for (const p of packages) {
-    await page.getByRole('link', {name:p.name + ' anfragen', exact:true}).click();
+    await page.getByRole('link', {name:p.action, exact:true}).click();
     await expect(page.getByLabel('Paket', {exact:true})).toHaveValue(p.id);
   }
   await page.getByRole('link', {name:'Projekt anfragen'}).click();
   await expect(page.getByLabel('Paket', {exact:true})).toHaveValue('');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   expect(overflow).toBe(false);
+});
+
+test('Detailvergleich enthält alle Leistungen und führt zur Paketanfrage', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('link', {name:'Alle Leistungen im Detail vergleichen'}).click();
+  await expect(page).toHaveURL(/\/leistungen-und-preise\/?$/);
+  const table = page.getByRole('table');
+  await expect(table.getByRole('rowgroup').nth(1).getByRole('row')).toHaveCount(11);
+  await expect(table.getByRole('row', {name:/KI-Chatbot/})).toContainText('Optional');
+  await table.getByRole('link', {name:'Beratung anfragen'}).click();
+  await expect(page.getByLabel('Paket', {exact:true})).toHaveValue('enterprise');
 });
 
 test('Aufbau, sofort bedienbare Navigation und Wiederholung', async ({page}) => {
@@ -194,8 +204,8 @@ test('Statisches HTML und Kontaktformular ohne JavaScript', async ({browser, bas
   try {
     await page.goto('/');
     await expect(page.getByRole('heading', {level:1})).toContainText('Webdesign');
-    await page.getByRole('link', {name:'Individuell anfragen', exact:true}).click();
-    await expect(page.getByLabel('Paket', {exact:true})).toHaveValue('individuell');
+    await page.getByRole('link', {name:'Beratung anfragen', exact:true}).click();
+    await expect(page.getByLabel('Paket', {exact:true})).toHaveValue('enterprise');
     await page.getByLabel('Dein Name').fill('Mara');
     await page.getByLabel('E-Mail-Adresse').fill('mara@example.test');
     await page.getByLabel('Deine Projektidee').fill('Unsere erste Website.');

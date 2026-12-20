@@ -6,7 +6,7 @@ Deutschsprachige Website für Webdesign und Automatisierung im Raum München mit
 
 Die Startseite verlinkt sieben Leistungen. Sechs haben eigene Seiten unter `/leistungen/`. Die siebte ist die bestehende Übersicht `/Automatisierung/` mit Links zu 14 Abläufen. Die 20 neuen Seiten beziehen ihre Texte, Beispiele, FAQ und Verweise aus `src/lib/topics.ts`. Die acht Simulationen verwenden auf Übersicht und Detailseiten dieselben Daten aus `src/lib/workflows.ts`.
 
-Die Paketzuordnung folgt der Reihenfolge im Preisvergleich. Die Projektanfrage übernimmt das Paket und bei aktivem JavaScript auch das gewählte Thema. Die Beispiele zeigen mögliche Abläufe. Der genaue Umfang der erweiterten Funktionen wird mit dem Betrieb vereinbart.
+Die Startseite zeigt die kompakten Karten für Basic, Business und Enterprise. Der vollständige Vergleich steht unter `/leistungen-und-preise/`. Preise, Kurzbeschreibungen und Vergleichswerte stehen in `src/lib/packages.ts`. Die Themenzuordnung wird in `src/lib/topics.ts` gepflegt. Die Projektanfrage übernimmt das Paket und bei aktivem JavaScript auch das gewählte Thema. Der frühere Anfragepfad für „Individuell“ öffnet die Auswahl für Enterprise.
 
 ## Branchen
 
@@ -14,7 +14,7 @@ Die Übersicht unter `/branchen/` zeigt sieben Handwerksbranchen als Beispiele. 
 
 Die Projektanfrage führt mit `?branche=<slug>#kontakt` zur Startseite. Mit JavaScript wird ein passender Satz in das leere Textfeld eingetragen. Die Paketwahl bleibt offen. Die regionalen Seiten behalten den Raum München als Einzugsgebiet.
 
-Bei GitHub Pages übergibt der vorhandene Workflow `--site` und `--base`. Ohne diese Parameter verwenden Canonicals und `sitemap.xml` die Projektadresse auf GitHub Pages. Für eine eigene Domain beim Build `npm run build -- --site https://example.org` mit der tatsächlichen Domain ausführen. Die Sitemap enthält die Startseite, 21 Themen, die Branchenübersicht und sieben Branchenseiten.
+Bei GitHub Pages übergibt der vorhandene Workflow `--site` und `--base`. Ohne diese Parameter verwenden Canonicals und `sitemap.xml` die Projektadresse auf GitHub Pages. Für eine eigene Domain beim Build `npm run build -- --site https://example.org` mit der tatsächlichen Domain ausführen. Die Sitemap enthält die Startseite, den Paketvergleich, 21 Themen, die Branchenübersicht und sieben Branchenseiten.
 
 GitHub Pages liefert nur statische Dateien aus. Für den Formularversand ist der Node-Betrieb mit SMTP oder ein separat eingerichteter Formulardienst erforderlich.
 

@@ -3,10 +3,11 @@ import Brand from './Brand.astro';
 import { ArrowUpRight, ArrowUp, Menu, X } from '@lucide/astro';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/site.css';
+import '../styles/pricing.css';
 import { automationPath, branchesPath, siteBase, publicURL } from '../lib/site-paths';
 interface Props {
   title?: string; description?: string; home?: boolean;
-  section?: 'services' | 'automation' | 'branches';
+  section?: 'services' | 'automation' | 'branches' | 'pricing';
   service?: string;
   inquiryHref?: string;
 }
@@ -69,7 +70,7 @@ const serviceInfo = service && canonical && {
             <a class="nav-link" href={base + '#studio'} aria-current={home ? 'location' : undefined}>Studio</a>
             <a class="nav-link" href={base + '#leistungen'} aria-current={section === 'services' ? 'location' : undefined}>Leistungen</a>
             <a class="nav-link" href={branchesPath} aria-current={section === 'branches' ? 'location' : undefined}>Branchen</a>
-            <a class="nav-link" href={base + '#pakete'}>Pakete</a>
+            <a class="nav-link" href={base + '#pakete'} aria-current={section === 'pricing' ? 'location' : undefined}>Pakete</a>
             <a class="nav-link" href={automationPath} aria-current={section === 'automation' ? 'location' : undefined}>Automatisierungen</a>
           </div>
         </nav>

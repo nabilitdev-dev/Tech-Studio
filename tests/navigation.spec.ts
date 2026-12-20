@@ -28,7 +28,7 @@ test('Navigation, Anker und Tastaturmenü', async ({ page }) => {
   await nav.getByRole('link', { name: 'Automatisierungen' }).click();
   await expect(page).toHaveURL(/\/Automatisierung\/?$/);
   await page.getByRole('link', { name: 'Unverbindlich anfragen' }).click();
-  await expect(page.locator('#package-select')).toHaveValue('individuell');
+  await expect(page.locator('#package-select')).toHaveValue('enterprise');
 });
 
 test('Abläufe auswählen und im sichtbaren Bereich simulieren', async ({ page }) => {

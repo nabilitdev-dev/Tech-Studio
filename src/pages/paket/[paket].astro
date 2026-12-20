@@ -4,14 +4,17 @@ import Inquiry from '../../components/Inquiry.astro';
 import { packages } from '../../lib/packages';
 import { topics, planFor } from '../../lib/topics';
 export function getStaticPaths() {
-  return packages.map(p => ({ params: { paket: p.id }, props: { name: p.name } }));
+  return [
+    ...packages.map(p => ({ params: { paket: p.id }, props: { name: p.name } })),
+    { params: { paket: 'individuell' }, props: { name: 'Enterprise' } }
+  ];
 }
 const subjects = Object.entries(topics)
   .filter(([id]) => planFor(id).id === Astro.params.paket)
   .map(([id, topic]) => [id, topic.label]);
 ---
 <Layout title={Astro.props.name + ' anfragen – Amin Studio'}>
-  <main id="inhalt"><Inquiry paket={Astro.params.paket}/></main>
+  <main id="inhalt"><Inquiry paket={Astro.params.paket === 'individuell' ? 'enterprise' : Astro.params.paket}/></main>
   <script define:vars={{subjects}}>
     const topic = new URLSearchParams(location.search).get('thema');
     const label = new Map(subjects).get(topic);

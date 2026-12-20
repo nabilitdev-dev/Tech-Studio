@@ -1,0 +1,58 @@
+---
+import Layout from '../components/Layout.astro';
+import Inquiry from '../components/Inquiry.astro';
+import { comparison, packages } from '../lib/packages';
+import { siteBase } from '../lib/site-paths';
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+---
+<Layout title="Leistungen und Preise – Amin Studio" section="pricing"
+  description="Vergleiche Basic, Business und Enterprise im Detail. Alle Leistungen für Website-Wartung, SEO und Automatisierungen bei Amin Studio.">
+  <main id="inhalt">
+    <section class="pricing-detail shell">
+      <a class="detail-back" href={siteBase + '/#pakete'}><ArrowLeft size={16} aria-hidden="true"/> Zur Paketübersicht</a>
+      <p class="eyebrow"><span aria-hidden="true"></span> Paketvergleich</p>
+      <h1>Leistungen <em>und Preise.</em></h1>
+      <p class="detail-lead">Vergleiche die Leistungen für deine Website, deine Sichtbarkeit und deine Abläufe.</p>
+      <p class="scroll-hint">Wische die Tabelle seitlich, um alle Pakete zu sehen.</p>
+      <div class="comparison-scroll" role="region" aria-label="Leistungsvergleich" tabindex="0">
+        <table class="comparison-table">
+          <caption class="sr-only">Alle Leistungen der drei Website-Pakete</caption>
+          <thead><tr>
+            <th scope="col">Leistung</th>
+            {packages.map(p => <th scope="col" class:list={{ selected: p.id === 'business' }}>
+              <span>{p.name}</span>
+              <small>{p.price === null ? 'Individuell' : p.price + ' € / Monat'}</small>
+              {p.id === 'business' && <span class="plan-badge">★ Unsere Empfehlung</span>}
+            </th>)}
+          </tr></thead>
+          <tbody>{comparison.map(row => <tr>
+            <th scope="row">{row[0]}</th>
+            {row.slice(1).map((value, i) => <td class:list={{ selected: i === 1 }}>
+              {value === '✓' ? <><span class="comparison-check" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></> :
+                value === '–' ? <><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></> : value}
+            </td>)}
+          </tr>)}</tbody>
+          <tfoot><tr><td></td>{packages.map(p => <td class:list={{ selected: p.id === 'business' }}>
+            <a class="plan-action" data-package={p.id} href={siteBase + '/paket/' + p.id + '/#kontakt'}>{p.action} <ArrowUpRight size={15} aria-hidden="true"/></a>
+          </td>)}</tr></tfoot>
+        </table>
+      </div>
+      <div class="detail-explanations">
+        <article class="detail-info">
+          <h2>Was bedeutet SEO-Optimierung?</h2>
+          <ul>
+            <li><strong>Basic</strong> – Kleine SEO-Maßnahmen, etwa die Pflege von Seitentiteln und Beschreibungen.</li>
+            <li><strong>Business</strong> – Erweiterte laufende Optimierung, etwa für relevante Suchbegriffe und Leistungsseiten.</li>
+            <li><strong>Enterprise</strong> – Individuelle SEO-Maßnahmen nach Bedarf.</li>
+          </ul>
+        </article>
+        <article class="detail-info">
+          <h2>Automatisierungen</h2>
+          <p>Bei Business kommen beispielsweise die Weiterleitung von Website-Anfragen oder automatische Eingangsbestätigungen infrage. Der konkrete Umfang und mögliche Einrichtungskosten werden vor Buchung vereinbart.</p>
+          <p>Bei Enterprise werden komplexere Abläufe, etwa CRM-Anbindungen und KI-gestützte Prozesse, individuell geplant.</p>
+        </article>
+      </div>
+    </section>
+    <Inquiry/>
+  </main>
+</Layout>

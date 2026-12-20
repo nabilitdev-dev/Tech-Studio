@@ -12,8 +12,9 @@ export const servicePages = services.filter(id => id !== hub);
 export const processPages = [...workflows.map(w => w.id), ...extras];
 
 export function planFor(id: string) {
-  const index = services.findIndex(value => value === id);
-  return packages.find(p => index >= 0 && p.included > index) ?? packages[2];
+  if (['webdesign', 'hosting-und-wartung', 'mobiloptimierung'].includes(id)) return packages[0];
+  if (['erweiterte-funktionen', 'prozessautomatisierung'].includes(id)) return packages[1];
+  return packages[2];
 }
 
 type Pair = [string, string];
