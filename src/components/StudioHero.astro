@@ -3,6 +3,7 @@ import { ArrowDownRight, Play, MousePointer2, PenTool, Smartphone, Cloud, Messag
 import StudioArtwork from './StudioArtwork.astro';
 import StudioPreview from './StudioPreview.astro';
 import { packages } from '../lib/packages';
+import { designPath } from '../lib/designs';
 import '../styles/studio.css';
 
 const services = [
@@ -29,9 +30,15 @@ const services = [
     <StudioArtwork />
   </div>
   <StudioPreview />
+  <div class="shell studio-design-link"><a id="beispiel-nordgrat" data-design-open href={designPath('nordgrat') + '?von=start'}>Nordgrat als Designbeispiel ansehen <ArrowDownRight size={15} aria-hidden="true"/></a></div>
 </section>
 <div class="benefits"><ul class="shell">{services.map(({ icon: Icon, label }) => <li><Icon size={20} stroke-width={1.6} aria-hidden="true"/>{label}</li>)}</ul></div>
 <div class="build-layer" aria-hidden="true" inert></div>
 <template id="build-cursor"><span class="flying-cursor"><MousePointer2 size={24} fill="currentColor" stroke="white" stroke-width={1.5}/><b></b></span></template>
 <template id="build-frame"><div class="text-frame"><i></i><i></i><i></i><i></i></div></template>
 <script>import '../scripts/studio';</script>
+<style>
+  .studio-design-link{display:flex;justify-content:flex-end;margin-top:12px}
+  .studio-design-link a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+  .studio-design-link a:hover{color:var(--blue)}
+</style>

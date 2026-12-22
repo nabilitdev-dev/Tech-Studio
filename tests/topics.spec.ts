@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { servicePages, processPages, topics, planFor } from '../src/lib/topics';
 import { workflows } from '../src/lib/workflows';
+import designs from '../src/lib/designs.json' with { type: 'json' };
 
 const details = [
   ...servicePages.map(id => '/leistungen/' + id + '/'),
@@ -29,8 +30,8 @@ test('Alle Themen sind ohne JavaScript erreichbar und haben eigene Inhalte', asy
     const links = new Set<string>();
     const sitemap = await (await page.request.get('/sitemap.xml')).text();
     const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
-    expect(urls).toHaveLength(31);
-    expect(new Set(urls).size).toBe(31);
+    expect(urls).toHaveLength(31 + 1 + designs.length);
+    expect(new Set(urls).size).toBe(31 + 1 + designs.length);
     expect(urls.every(url => url.startsWith('https://') && !url.includes('localhost'))).toBeTruthy();
     for (const path of ['/', '/branchen/', '/Automatisierung/', ...details, ...branches]) {
       const response = await page.goto(path);
@@ -58,7 +59,7 @@ test('Alle Themen sind ohne JavaScript erreichbar und haben eigene Inhalte', asy
     }
     expect([titles.size, descriptions.size, headings.size]).toEqual([30,30,30]);
     for (const link of links) expect(['/', '/branchen/', '/leistungen-und-preise/', '/Automatisierung', '/Automatisierung/', ...details, ...branches,
-      '/paket/basic/', '/paket/business/', '/paket/enterprise/']).toContain(link);
+      '/paket/basic/', '/paket/business/', '/paket/enterprise/', '/designs/', ...designs.map(d => '/designs/' + d.id + '/')]).toContain(link);
   } finally { await page.close(); }
 });
 

@@ -102,7 +102,7 @@ button, select { touch-action: manipulation }
 .brand-dot { color: var(--blue) }
 .brand.small { font-size: 18px }
 .brand.small .brand-mark { width: 24px; height: 24px }
-.nav-links { gap: clamp(20px, 3vw, 38px) }
+.nav-links { gap: clamp(14px, 2vw, 29px) }
 .nav-link, .nav-cta { font-size: 14px; font-weight: 500; letter-spacing: .014em; line-height: 16px }
 .nav-link { position: relative; padding-block: 12px; color: #b6b7bd }
 .nav-link[aria-current], .nav-link:hover, .footer-inner a:hover { color: white }
@@ -234,7 +234,7 @@ footer { border-top: 1px solid var(--line) }
 .result p { margin-block: 20px 28px }
 
 /* Compact navigation. Without scripts all links remain on a second row. */
-@media (max-width: 880px) {
+@media (max-width: 1080px) {
   :root { --header-space: 92px }
   .masthead { width: calc(100% - 32px); top: 12px }
   .mast-inner { min-height: 64px; grid-template-columns: 1fr auto auto; padding: 10px 14px 10px 19px; gap: 8px }
@@ -260,7 +260,7 @@ footer { border-top: 1px solid var(--line) }
   .matrix th, .matrix td { padding-inline: 8px; font-size: 14px }
   .package-link[data-package] { padding-inline: 12px; gap: 6px; font-size: 13px }
 }
-@media (max-width: 880px) {
+@media (max-width: 1080px) {
   :root:has(.nav-toggle[hidden]) { --header-space: 148px }
   .mast-inner nav:has(.nav-toggle[hidden]) { grid-column: 1 / -1 }
   .nav-toggle[hidden] + .nav-links { position: static; display: flex; justify-content: space-between; padding: 0; border: 0; box-shadow: none; background: transparent }
@@ -324,7 +324,7 @@ footer { border-top: 1px solid var(--line) }
 .feature-link svg { flex:none; opacity:.65 }
 .feature-link:is(:hover, :focus-visible) { text-decoration:underline; color:var(--ink) }
 .footer-inner nav { flex-wrap:wrap }
-@media (max-width: 1080px) and (min-width: 881px) {
+@media (max-width: 1180px) and (min-width: 1081px) {
   .mast-inner { padding-inline:18px }
   .nav-links { gap:16px }
 }

@@ -1,0 +1,69 @@
+---
+import type { Design } from "../../lib/designs";
+import Photo from "./Photo.astro";
+import Choices from "./Choices.astro";
+interface Props { design: Design }
+const { design: d } = Astro.props;
+
+const seasons=[
+  ['fruehling','Frühling','Zwischen den ersten Stauden blühen Krokusse und Narzissen. Wir teilen große Stauden und füllen die Lücken im Beet.'],
+  ['summer','Sommer','Unter der Baumkrone bleibt Platz für eine schattige Bank. Lavendel und Salbei säumen den Weg.'],
+  ['fall','Herbst','Das Laub färbt sich goldgelb. Jetzt pflanzen wir Obstbäume und setzen Zwiebeln für den Frühling.'],
+  ['winter','Winter','Hecken, Gräser und die Silhouetten der Gehölze geben dem Garten auch im Winter Struktur.']
+];
+const services=[['Pflanzplanung','Vom schmalen Vorgarten bis zur Streuobstwiese planen wir die Bepflanzung nach Boden und Licht.'],['Wege & Terrassen','Wir verlegen Naturstein, setzen Stufen und bauen Sitzplätze.'],['Gartenpflege','Wir schneiden Gehölze und pflegen die Beete passend zur Jahreszeit.']];
+---
+<section class="meadow">
+  <Photo id="gruenraum" alt="Pixelgarten mit Blumen, einer Gärtnerin und einem schlafenden Kater"/>
+  <div><h1>Raum zum<br/>Aufblühen.</h1><p class="lead">{d.lead}</p><a class="action" href="#erlebnis">{d.action}</a></div>
+</section>
+<section class="block" id="erlebnis" data-scene="fruehling">
+  <h2>Ein Garten, vier Jahreszeiten.</h2>
+  <div class="garden">
+    <Choices label="Jahreszeit" items={seasons}/>
+    <div class="landscape">
+      <Photo id="jahreszeiten" alt="Pixelgarten mit Blumenbeeten, Rosenbogen und einer Katze im Jahresverlauf" lazy/>
+      <svg viewBox="0 0 160 80" aria-hidden="true" shape-rendering="crispEdges">
+        <g class="leaves">{Array.from({length:44},(_,i)=><rect x={i*37%160} y={i*21%80} width={i%2+1} height="1" style={'animation-delay:-'+i%9+'s'}/>)}</g>
+        <g class="snow" fill="white">{Array.from({length:140},(_,i)=><rect x={i*37%160} y={i*41%80} width="1" height="1" style={'animation-delay:-'+i%9+'s'}/>)}</g>
+      </svg>
+    </div>
+    <div aria-live="polite">{seasons.map(([key,name,detail],i)=><div class="tip" data-panel={key} hidden={i!==0}><h3>{name}</h3><p>{detail}</p></div>)}</div>
+  </div>
+</section>
+<section class="block" id="profil"><p class="kicker">Mit Grünraum durchs Gartenjahr</p><h2>Was wir für dich pflanzen, pflegen wir auch.</h2>
+  <div class="care">{services.map(([name,desc],i)=><article><span aria-hidden="true">{['✿','▦','✳'][i]}</span><h3>{name}</h3><p>{desc}</p></article>)}</div>
+</section>
+<style>
+:global(.gruenraum .mast){background:#fffef8}
+:global(.gruenraum .symbol){background:#2b923a;clip-path:polygon(25% 0,75% 0,75% 22%,100% 22%,100% 70%,64% 70%,64% 100%,36% 100%,36% 70%,0 70%,0 22%,25% 22%)}
+.meadow{isolation:isolate;position:relative;min-height:clamp(580px,57vw,990px);padding:5vw var(--pad)}
+.meadow :global(img),.meadow:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.meadow:before{content:'';background:radial-gradient(ellipse 66% 80% at 15% 16%,#cde9ffff 5%,#d1ebffdf 39%,transparent 80%);z-index:-1}
+h1{font-size:clamp(46px,6.2vw,100px);color:#182d1c;font-weight:560}
+.lead{max-width:29ch;color:#142a1b;font-weight:510}
+.action{background:#ffde41;color:#122511;border-radius:10px;box-shadow:0 4px #a38111}
+.garden{margin-top:42px;border-radius:24px;padding:12px;background:white;box-shadow:0 7px 25px #25292112}
+.garden :global(.choices){margin:0 0 12px}
+.garden :global(.choices button){border-radius:8px}
+.garden :global(.choices [aria-pressed=true]){background:#226cc4;color:white;border-color:#1963b7}
+.landscape{position:relative;aspect-ratio:1.55;overflow:hidden;border-radius:15px}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.landscape :global(img){position:absolute;left:0;top:0;width:200%;max-width:none;height:200%;object-fit:fill;image-rendering:pixelated}
+.leaves{fill:#fff0fa}
+.snow,[data-scene=summer] .leaves,[data-scene=winter] .leaves{display:none}
+[data-scene=summer] .landscape :global(img){left:-100%}
+[data-scene=fall] .landscape :global(img){top:-100%}
+[data-scene=fall] .leaves{fill:#ea9232}
+[data-scene=winter] .landscape :global(img){top:-100%;left:-100%}
+[data-scene=winter] .snow{display:block}
+rect{animation:drift 9s linear infinite}
+@keyframes drift{from{transform:translate(-5px,-80px)}to{transform:translate(8px,80px)}}
+.tip{display:flex;align-items:center;gap:4vw;padding:26px 18px}
+#profil{background:#e4eed0}
+#profil h2{max-width:21ch}
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+article span{font-size:50px;color:#36773a}
+article p{margin-top:14px}
+@media(max-width:760px){.meadow{padding-top:36px}.meadow:before{background:linear-gradient(#c6e7ff 12%,#d3edffef 38%,transparent 70%)}.tip,.care{display:grid;grid-template-columns:1fr}.garden :global(.choices){display:grid;grid-template-columns:1fr 1fr}.garden :global(.choices button){padding-inline:6px}}
+</style>

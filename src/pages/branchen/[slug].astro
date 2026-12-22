@@ -8,6 +8,8 @@ import { industries, type Industry } from '../../lib/branchen';
 import { branchesPath, siteBase, topicPath } from '../../lib/site-paths';
 import { topics } from '../../lib/topics';
 import { packages } from '../../lib/packages';
+import DesignGallery from '../../components/DesignGallery.astro';
+import { designForBranch } from '../../lib/designs';
 import '../../styles/topic.css';
 
 export function getStaticPaths() {
@@ -16,6 +18,7 @@ export function getStaticPaths() {
 interface Props { industry: Industry }
 const { slug, label, copy, related } = Astro.props.industry;
 const contact = siteBase + '/?branche=' + slug + '#kontakt';
+const exampleDesign = designForBranch(slug);
 ---
 <Layout title={copy.title + ' – Amin Studio'} description={copy.description} section="branches"
   service={copy.heading.join(' ')} inquiryHref={contact}>
@@ -44,6 +47,7 @@ const contact = siteBase + '/?branche=' + slug + '#kontakt';
     <div id="beispiele">
       {copy.sections.map(section => <StorySection section={section}/>)}
     </div>
+    {exampleDesign && <DesignGallery mode="branch" items={[exampleDesign]} branch={slug}/>}
     <TopicFAQ questions={copy.faq}/>
     <div class="topic-close">
       <div class="shell">

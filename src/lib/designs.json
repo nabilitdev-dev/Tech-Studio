@@ -1,0 +1,255 @@
+[
+  {
+    "id": "voltwerk",
+    "name": "Voltwerk",
+    "industry": "Elektrotechnik",
+    "branch": "elektriker",
+    "style": "Präzise & monochrom",
+    "tags": [
+      "Minimalistisch",
+      "Modern"
+    ],
+    "palette": [
+      "#f0efe9",
+      "#322d2a",
+      "#8b8b8b"
+    ],
+    "headline": "Energie. Weitergedacht.",
+    "lead": "Vom eigenen Dach bis zur Ladestation. Wir planen die Elektrik für dein Zuhause.",
+    "action": "Haus konfigurieren",
+    "detail": "Warmer Vellum-Ton, leichte geometrische Schrift und gerundete Industriefotografie zeigen technische Präzision.",
+    "reference": "DESIGN (3).md · T1 Energy",
+    "explore": "Gebäudemodell",
+    "about": "Elektroplanung"
+  },
+  {
+    "id": "gruenraum",
+    "name": "Grünraum",
+    "industry": "Garten- & Landschaftsbau",
+    "branch": "galabau",
+    "style": "Verspielt & natürlich",
+    "tags": [
+      "Natürlich",
+      "Kreativ"
+    ],
+    "palette": [
+      "#f5f5f2",
+      "#262323",
+      "#1a6fd1"
+    ],
+    "headline": "Raum zum Aufblühen.",
+    "lead": "Wir gestalten Gärten, in denen das Leben draußen genauso schön ist wie drinnen.",
+    "action": "Garten entdecken",
+    "detail": "Pixelgrafiken, freundliches Blau und Grün sowie helle, taktile Flächen machen die Gartenplanung spielerisch zugänglich.",
+    "reference": "cofounder.co-DESIGN.md",
+    "explore": "Jahreszeiten",
+    "about": "Gartenpflege"
+  },
+  {
+    "id": "firstwerk",
+    "name": "Firstwerk",
+    "industry": "Dachdecker",
+    "branch": "dachdecker",
+    "style": "Atmosphärisch & technisch",
+    "tags": [
+      "Dunkel",
+      "Premium"
+    ],
+    "palette": [
+      "#181916",
+      "#fcf9f4",
+      "#e08a3c"
+    ],
+    "headline": "Oben zählt Qualität.",
+    "lead": "Dachdeckerei und Spenglerei im Münchner Oberland.",
+    "action": "Dachaufbau ansehen",
+    "detail": "Cinematische Fotografie, leichte Serifenschrift, feine Messlinien und warme Glut-Akzente vermitteln Handwerk und Präzision.",
+    "reference": "arrakis.tech-DESIGN.md",
+    "explore": "Dachaufbau",
+    "about": "Sanierung"
+  },
+  {
+    "id": "formbad",
+    "name": "Formbad",
+    "industry": "Heizung & Sanitär",
+    "branch": "shk",
+    "style": "Warm & editorial",
+    "tags": [
+      "Premium",
+      "Minimalistisch"
+    ],
+    "palette": [
+      "#e4dfd9",
+      "#171717",
+      "#d46c36"
+    ],
+    "headline": "Ein Bad zum Bleiben.",
+    "lead": "Wir planen und bauen Bäder in München. Mit Naturstein, Holz und einem Blick für das Licht.",
+    "action": "Umbau vergleichen",
+    "detail": "Cremefarbenes Papier, ruhige Display-Typografie, weiße Detailflächen und bernsteinfarbene Fotos schaffen Atelier-Charakter.",
+    "reference": "DESIGN (1).md · Parallel",
+    "explore": "Vorher & nachher",
+    "about": "Badplanung"
+  },
+  {
+    "id": "pigment",
+    "name": "Pigment",
+    "industry": "Maler & Lackierer",
+    "branch": "maler",
+    "style": "Plakativ & kreativ",
+    "tags": [
+      "Kreativ",
+      "Modern"
+    ],
+    "palette": [
+      "#aaa2e5",
+      "#1a1a1a",
+      "#f4ed36"
+    ],
+    "headline": "Mut zur Farbe.",
+    "lead": "Neue Farben, neue Räume. Wir bringen Charakter an deine Wände.",
+    "action": "Farbe ausprobieren",
+    "detail": "Violette Farbflächen, expressive Poster-Typografie und eine eigene farbenfrohe Illustration bringen den Charakter des Malerbetriebs zur Geltung.",
+    "reference": "DESIGN (5).md · Flying Papers",
+    "explore": "Farbstudio",
+    "about": "Handwerk"
+  },
+  {
+    "id": "klarbau",
+    "name": "Klarbau",
+    "industry": "Fenster- & Türenbau",
+    "branch": "fensterbau",
+    "style": "Warm & illustriert",
+    "tags": [
+      "Natürlich",
+      "Minimalistisch"
+    ],
+    "palette": [
+      "#f6f7f4",
+      "#1d1d1b",
+      "#fee951"
+    ],
+    "headline": "Mehr Licht. Mehr Zuhause.",
+    "lead": "Fenster und Türen, die Architektur, Energieeffizienz und Wohnkomfort verbinden.",
+    "action": "Licht wechseln",
+    "detail": "Handgezeichnete Fenster, sanfte Salbeitöne und ein Lichtwechsel zwischen Tag und Nacht.",
+    "reference": "Gaia Design.md",
+    "explore": "Tag & Nacht",
+    "about": "Fensterbau"
+  },
+  {
+    "id": "nordgrat",
+    "name": "Nordgrat",
+    "industry": "Outdoor & Bergtouren",
+    "branch": "",
+    "style": "Bildstark & natürlich",
+    "tags": [
+      "Natürlich",
+      "Modern"
+    ],
+    "palette": [
+      "#f5f3ec",
+      "#4f6814",
+      "#212512"
+    ],
+    "headline": "Hoch hinaus.",
+    "lead": "Geführte Touren in den Bayerischen Alpen. Vom ersten Bergweg bis zum luftigen Grat.",
+    "action": "Touren entdecken",
+    "detail": "Großformatige Landschaftsfotografie, moosgrüne Akzente und ein heller Papierhintergrund erzeugen die Atmosphäre eines Bergtouren-Tagebuchs.",
+    "reference": "komoot.com-DESIGN.md",
+    "explore": "Touren",
+    "about": "Bergschule"
+  },
+  {
+    "id": "kontur",
+    "name": "Kontur",
+    "industry": "Architektur",
+    "branch": "",
+    "style": "Editorial & architektonisch",
+    "tags": [
+      "Minimalistisch",
+      "Premium"
+    ],
+    "palette": [
+      "#f2edde",
+      "#000000",
+      "#af6446"
+    ],
+    "headline": "Räume mit Haltung.",
+    "lead": "Architekturbüro für Neubau und Weiterbau in München.",
+    "action": "Projekte ansehen",
+    "detail": "Knochenweiß, großzügige Architekturfotografie, rostfarbene Flächen und feine Linien erinnern an eine Architekturmonografie.",
+    "reference": "DESIGN (4).md · MANNA",
+    "explore": "Projekte",
+    "about": "Büro"
+  },
+  {
+    "id": "aurea",
+    "name": "Aurea",
+    "industry": "Zahnarztpraxis",
+    "branch": "",
+    "style": "Editorial & vertrauensvoll",
+    "tags": [
+      "Premium",
+      "Modern"
+    ],
+    "palette": [
+      "#f2f0eb",
+      "#421d24",
+      "#714cb6"
+    ],
+    "headline": "Zeit für dein Lächeln.",
+    "lead": "Zahnmedizin mit Zeit, Ruhe und Aufmerksamkeit für deine Gesundheit.",
+    "action": "Termin auswählen",
+    "detail": "Warmes Pergament, tiefes Bordeaux und dezentes Violett kombinieren ruhige Typografie mit einer cineastischen Bildwelt.",
+    "reference": "DESIGN (2).md · Superhuman",
+    "explore": "Terminwahl",
+    "about": "Praxis"
+  },
+  {
+    "id": "luftlinie",
+    "name": "Luftlinie",
+    "industry": "Klima- & Kältetechnik",
+    "branch": "kaeltetechnik",
+    "style": "Luftig & technisch",
+    "tags": [
+      "Modern",
+      "Minimalistisch"
+    ],
+    "palette": [
+      "#f1f8fe",
+      "#082c53",
+      "#0573c6"
+    ],
+    "headline": "Raum für frische Luft.",
+    "lead": "Kühlung für Räume, in denen wir schlafen, arbeiten und einkaufen.",
+    "action": "Raum auswählen",
+    "detail": "Ein Blick ins Gebäude zeigt, wie die Raumaufteilung den Weg der Luft bestimmt.",
+    "reference": "Freier Entwurf für Klima- und Kältetechnik",
+    "explore": "Raumwahl",
+    "about": "Planung"
+  },
+  {
+    "id": "syntra",
+    "name": "Syntra",
+    "industry": "KI & Software",
+    "branch": "",
+    "style": "Natürlich & digital",
+    "tags": [
+      "Natürlich",
+      "Modern"
+    ],
+    "palette": [
+      "#fbf7eb",
+      "#273849",
+      "#dbf400"
+    ],
+    "headline": "Mehr Zeit für das, was zählt.",
+    "lead": "Vom ersten Kontakt bis zur Antwort. Syntra sortiert Anfragen und bereitet den nächsten Schritt vor.",
+    "action": "Ablauf starten",
+    "detail": "Zarte Serifenschrift, eine atmosphärische Landschaft und eine schwebende helle Produktansicht mit elektrischen Limettenakzenten verbinden Mensch und Technik.",
+    "reference": "solidroad.com-DESIGN (1).md",
+    "explore": "Live-Demo",
+    "about": "Integration"
+  }
+]

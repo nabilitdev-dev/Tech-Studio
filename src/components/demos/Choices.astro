@@ -1,0 +1,7 @@
+---
+interface Props { label:string; items: string[][]; selected?: string }
+const {label,items,selected=items[0][0]}=Astro.props;
+---
+<div class="choices" role="group" aria-label={label}>
+  {items.map(([id,text])=><button type="button" aria-pressed={id===selected} data-option={id}>{text}</button>)}
+</div>

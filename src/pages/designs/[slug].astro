@@ -1,0 +1,68 @@
+---
+import { ArrowLeft, ArrowUpRight, ArrowUp, Menu, X } from '@lucide/astro';
+import { designs, designPath, designsPath, designInquiry, type Design } from '../../lib/designs';
+import { siteBase, publicURL, branchPath } from '../../lib/site-paths';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '../../styles/onepager.css';
+import Voltwerk from '../../components/demos/Voltwerk.astro';
+import Gruenraum from '../../components/demos/Gruenraum.astro';
+import Firstwerk from '../../components/demos/Firstwerk.astro';
+import Formbad from '../../components/demos/Formbad.astro';
+import Pigment from '../../components/demos/Pigment.astro';
+import Klarbau from '../../components/demos/Klarbau.astro';
+import Nordgrat from '../../components/demos/Nordgrat.astro';
+import Kontur from '../../components/demos/Kontur.astro';
+import Aurea from '../../components/demos/Aurea.astro';
+import Luftlinie from '../../components/demos/Luftlinie.astro';
+import Syntra from '../../components/demos/Syntra.astro';
+
+export function getStaticPaths() {
+  return designs.map(design => ({params:{slug:design.id},props:{design}}));
+}
+interface Props { design: Design }
+const { design: d } = Astro.props;
+const templates = { voltwerk: Voltwerk, gruenraum: Gruenraum, firstwerk: Firstwerk, formbad: Formbad, pigment: Pigment, klarbau: Klarbau, nordgrat: Nordgrat, kontur: Kontur, aurea: Aurea, luftlinie: Luftlinie, syntra: Syntra };
+const Demo = templates[d.id as keyof typeof templates];
+const [paper, ink, accent] = d.palette;
+const title = d.name + ' · ' + d.industry + ' – Designbeispiel von Amin Studio';
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content={d.detail}/>
+  <meta name="theme-color" content={paper}/>
+  <link rel="canonical" href={publicURL(designPath(d.id), Astro.site)}/>
+  <link rel="icon" href={siteBase + '/mark.svg'} type="image/svg+xml"/>
+  <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin/>
+  <title>{title}</title>
+</head>
+<body id="oben" class={d.id} style={`--paper:${paper};--ink:${ink};--accent:${accent};`}>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <div class="studio-bar" data-demo={d.id} data-home={siteBase + '/'} data-styles={d.tags.join('|')}
+    data-branch={d.branch ? branchPath(d.branch) : undefined} data-inquiry={designInquiry(d.id, d.branch)}>
+    <a data-back href={designsPath}><ArrowLeft size={16}/> <span>Alle Designs</span></a>
+    <span>Amin Studio <i></i> Fiktiver Entwurf</span>
+    <a data-request href={designInquiry(d.id)}>Design anfragen <ArrowUpRight size={16}/></a>
+  </div>
+  <div class="canvas">
+    <header class="mast">
+      <a class="brand" href="#oben" aria-label={d.name + ' – Beginn'}><span class="symbol" aria-hidden="true"></span>{d.name}</a>
+      <button class="toggle" hidden aria-controls="links" aria-expanded="false" aria-label="Menü"><Menu/><X/></button>
+      <nav id="links" aria-label={d.name}>
+        <a href="#erlebnis">{d.explore}</a>
+        <a href="#profil">{d.about}</a>
+        <a href="#ausklang">Kontakt <ArrowUpRight size={15}/></a>
+      </nav>
+    </header>
+    <main id="inhalt"><Demo design={d}/></main>
+    <footer id="ausklang">
+      <div><strong>{d.name}</strong><p>Fiktiver Beispielentwurf für {d.industry}</p></div>
+      <a data-request href={designInquiry(d.id)}>Ähnliche Website bei Amin Studio anfragen <ArrowUpRight size={20}/></a>
+      <a class="up" href="#oben" aria-label="Nach oben"><ArrowUp size={21}/></a>
+    </footer>
+  </div>
+  <script>import '../../scripts/onepager';</script>
+</body>
+</html>

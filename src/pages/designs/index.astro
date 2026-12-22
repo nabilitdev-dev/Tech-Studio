@@ -1,0 +1,16 @@
+---
+import Layout from '../../components/Layout.astro';
+import DesignGallery from '../../components/DesignGallery.astro';
+const title = 'Designbeispiele für deine Website – Amin Studio';
+const description = 'Entdecke elf interaktive Onepager für Handwerk und weitere Branchen. Vergleiche Designstile auf Desktop und Smartphone.';
+---
+<Layout section="designs" title={title} description={description}>
+  <main id="inhalt">
+    <header class="shell design-page-header">
+      <p class="eyebrow"><span aria-hidden="true"></span> Designgalerie</p>
+      <h1>Welcher Stil passt <em>zu dir?</em></h1>
+      <p class="intro">Elf fiktive Unternehmen, elf eigene Websites. Probiere Wandfarben aus, plane eine Bergtour oder entdecke, wie ein Dach aufgebaut ist.</p>
+    </header>
+    <DesignGallery/>
+  </main>
+</Layout>

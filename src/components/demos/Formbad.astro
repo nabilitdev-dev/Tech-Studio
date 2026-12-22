@@ -1,0 +1,64 @@
+---
+import type { Design } from "../../lib/designs";
+import Photo from "./Photo.astro";
+interface Props { design: Design }
+const { design: d } = Astro.props;
+
+const steps=[
+  ['01   Aufmaß','Wir messen deinen Raum und halten fest, wo schon Anschlüsse liegen.'],
+  ['02   Materialprobe','Wir legen Keramik und Stein nebeneinander und prüfen sie im Tageslicht deines Bads.'],
+  ['03   Einbau','Wir stimmen Heizung, Sanitär und Fliesenarbeiten aufeinander ab und übergeben dir den fertigen Raum.']
+];
+---
+<section class="atelier split">
+  <div><p class="kicker">Atelier für Bäder / München</p><h1>Ein Bad<br/>zum Bleiben<span>.</span></h1>
+    <p class="lead">{d.lead}</p><a class="action" href="#erlebnis">{d.action}</a>
+  </div>
+  <figure><Photo id="formbad" alt="Freistehende Wanne aus hellem Naturstein in warmem Licht"/><figcaption>01 &nbsp; Bad am Westfenster &nbsp; / &nbsp; Travertin</figcaption></figure>
+</section>
+<section id="erlebnis" class="block">
+  <div class="caption"><h2>Ein Raum, zwei Zeiten<span>.</span></h2><p>Zieh die Linie über das Bild und vergleiche die Oberflächen.</p></div>
+  <div class="compare">
+    <Photo id="formbad" alt="Nachher mit Natursteinwanne und beleuchteter Wandnische"/>
+    <div class="before"><Photo id="formbad-vorher" alt="Vorher mit Einbauwanne und blauen Fliesen" lazy/></div>
+    <b>Vorher</b><b>Nachher</b><span aria-hidden="true">↔</span>
+    <input type="range" min="0" max="100" value="45" aria-label="Anteil des Vorher-Bildes" aria-valuetext="45 Prozent vorher"/>
+  </div>
+</section>
+<section id="profil" class="block split"><h2>Wie dein Bad entsteht<span>.</span></h2>
+  <div>{steps.map(([label,copy],i)=><details open={i===0}><summary>{label}</summary><p>{copy}</p></details>)}</div>
+</section>
+<script>
+  const slider = document.querySelector<HTMLInputElement>('.compare input')!;
+  slider.addEventListener('input', () => {
+    slider.parentElement!.style.setProperty('--pos', slider.value + '%');
+    slider.setAttribute('aria-valuetext', slider.value + ' Prozent vorher');
+  });
+</script>
+<style>
+:global(.formbad .symbol){border-radius:50%;width:.4em;height:.4em;background:var(--accent)}
+:global(.formbad .mast){border-bottom:1px solid var(--rule)}
+.atelier{padding:4vw var(--pad) 7vw;grid-template-columns:1fr 1.1fr}
+h1,h2{letter-spacing:-.06em;font-weight:450}
+h1{font-size:clamp(42px,6.1vw,110px)}
+h1 span,h2 span{color:#c84a1b}
+.action{border-radius:9px}
+figure :global(img){width:100%;height:clamp(380px,39vw,720px);border-radius:20px;object-position:55% center}
+figcaption{font-size:13px;margin-top:12px}
+#erlebnis{background:#fffaf6}
+.caption{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}
+.caption p{max-width:31ch}
+.compare{--pos:45%;position:relative;overflow:hidden;border-radius:20px;aspect-ratio:1.75;user-select:none;isolation:isolate}
+.compare :global(img),.before,.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare b{position:absolute;top:15px;left:15px;background:#1f1b18de;color:white;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:500}
+.compare b+b{left:auto;right:15px}
+.compare span{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:white;font-size:24px}
+.compare span:before{content:'';position:absolute;inset:-100vh 23px;background:white;z-index:-1}
+.compare:has(:focus-visible){outline:3px solid var(--ink);outline-offset:5px}
+details{border-top:1px solid var(--rule);padding:20px 0}
+summary{font-size:22px;cursor:pointer}
+details p{max-width:49ch;margin:12px 0}
+@media(max-width:760px){.atelier{padding-block:42px;grid-template-columns:1fr}.caption{display:grid}.compare{aspect-ratio:1.05}figure :global(img){height:310px}h1{font-size:13vw}}
+</style>

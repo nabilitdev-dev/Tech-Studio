@@ -1,0 +1,61 @@
+---
+import type { Design } from "../../lib/designs";
+import Photo from "./Photo.astro";
+import Choices from "./Choices.astro";
+interface Props { design: Design }
+const { design: d } = Astro.props;
+
+const tours=[
+  ['leicht','Am Moosbach','6,4 km','2 Std.','180 Hm','Ein weicher Waldweg und eine Pause am Wasser.','M37 112Q57 54 89 91T173 84Q174 30 217 50T271 48'],
+  ['mittel','Zum Wiesenkopf','11 km','4 Std.','720 Hm','Durch den Bergwald zur freien Almwiese mit Blick ins Tal.','M37 112L69 81 93 105 165 49 213 99 230 52 271 48'],
+  ['schwer','Felsenkrone','14,2 km','6 Std.','1.180 Hm','Ein langer Anstieg mit schmalen Passagen am Grat.','M37 112L81 35 108 106 156 82 130 55 190 27 211 93 271 48']
+];
+---
+<section class="peak">
+  <Photo id="nordgrat" alt="Schneebedeckter Alpengipfel zwischen Wolken"/>
+  <div><h1>{d.headline}</h1><p class="lead">{d.lead}</p>
+    <div class="go"><a class="action" href="#erlebnis">{d.action}</a><a href="#profil">Zur Bergschule</a></div>
+  </div>
+  <span>Alpen, zu Fuß.</span>
+</section>
+<section class="block" id="erlebnis" data-scene="alle">
+  <p class="kicker">Nordgrat / Tourenbuch</p><h2>Wohin geht’s als Nächstes?</h2>
+  <Choices label="Nach Schwierigkeit filtern" items={[['alle','Alle'],['leicht','Leicht'],['mittel','Mittel'],['schwer','Schwer']]}/>
+  <div class="routes" aria-live="polite">
+    {tours.map(([level,title,distance,time,climb,desc,route])=><article data-panel={level}>
+      <div class="map"><svg viewBox="0 0 320 158" fill="none" aria-hidden="true">
+        {Array.from({length:18},(_,i)=><path d={'M-20 '+(12*i-30)+' Q30 '+(8*i-62)+' 107 '+(10*i)+' T228 '+(9*i-19)+' Q289 '+(4*i+58)+' 349 '+(16*i-11)} stroke="currentColor" opacity=".27"/>)}
+        <path d={route} stroke="#fff" stroke-width="9"/><path d={route} stroke="#315318" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="37" cy="112" r="6" fill="#fff" stroke="#315318" stroke-width="3"/><circle cx="271" cy="48" r="6" fill="#315318" stroke="white" stroke-width="3"/>
+      </svg></div>
+      <p class="grade">{level}</p><h3>{title}</h3><p class="stats">{distance} · {time} · {climb}</p>
+      <p>{desc}</p>
+    </article>)}
+  </div>
+  <small>Fiktive Touren und schematische Routen für diese Demo.</small>
+</section>
+<section id="profil" class="block split"><h2>Draußen lernen.</h2><p class="lead">Unsere Bergschule beginnt am Fuß des Berges. In kleinen Gruppen lesen wir das Gelände, üben die Orientierung mit der Karte und planen die nächste Tour zusammen.</p></section>
+<style>
+:global(.nordgrat .mast){position:absolute;inset:0 0 auto;color:white}
+:global(.nordgrat .brand){font-weight:770}
+:global(.nordgrat .symbol){background:#d6ed78}
+.peak{isolation:isolate;position:relative;display:grid;place-items:center;min-height:clamp(580px,55vw,950px);text-align:center;color:#fff;padding:100px var(--pad)}
+.peak :global(img),.peak:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.peak:after{content:'';background:linear-gradient(#0b1c28a1,#091c2c75 45%,#10230e55)}
+h1{font-size:clamp(54px,7vw,125px);font-weight:660}
+.lead{margin:20px auto 28px}
+.go{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.action{background:#d9f47e;color:#253410}
+.go a+a{border:1px solid #fff9;border-radius:44px;padding:14px 22px;font-size:15px}
+.peak span{position:absolute;bottom:40px;right:var(--pad);transform:rotate(-6deg);font:italic 24px var(--serif);border-bottom:2px solid #d9f47e}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:36px 0}
+.map{background:#dde7c3;border-radius:18px;overflow:hidden}
+article:nth-child(2) .map{background:#e2d9bf}
+article:nth-child(3) .map{background:#c9dedb}
+.map svg{width:100%}
+.grade{text-transform:capitalize;margin:18px 0 8px;color:#3a5412;font-weight:650}
+.stats{font-size:14px;font-weight:600;margin:12px 0}
+small{display:block}
+#profil{background:#2b4417;color:#fffceb}
+@media(max-width:850px){.routes{grid-template-columns:1fr}.peak span{font-size:18px}.peak :global(img){object-position:70% 50%}}
+</style>

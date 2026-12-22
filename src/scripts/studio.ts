@@ -18,6 +18,8 @@ let buildHeight = 0;
 const pricing = document.querySelector<HTMLElement>('#pakete')!;
 const services = document.querySelector<HTMLElement>('#leistungen')!;
 const servicesLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="#leistungen"]')!;
+const gallery = document.querySelector<HTMLElement>('#designs')!;
+const designsLink = document.querySelector<HTMLAnchorElement>('.nav-link[href$="/designs/"]')!;
 const studioLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="#studio"]')!;
 const pricingLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="#pakete"]')!;
 let currentLink: HTMLAnchorElement | null = studioLink;
@@ -25,7 +27,7 @@ function updateNavigation() {
   const { top, bottom } = pricing.getBoundingClientRect();
   const marker = Math.min(innerHeight * .4, 280);
   const active = services.getBoundingClientRect().top > marker ? studioLink
-    : top > marker ? servicesLink : bottom > marker ? pricingLink : null;
+    : gallery.getBoundingClientRect().top > marker ? servicesLink : top > marker ? designsLink : bottom > marker ? pricingLink : null;
   if (active === currentLink) return;
   currentLink?.removeAttribute('aria-current');
   active?.setAttribute('aria-current', 'location');

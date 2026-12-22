@@ -1,0 +1,88 @@
+---
+import type { Design } from "../../lib/designs";
+import Choices from "./Choices.astro";
+interface Props { design: Design }
+const { design: d } = Astro.props;
+
+const rooms=[
+  ['schlafen','Schlafzimmer','Die Luft bewegt sich am Bett vorbei.'],
+  ['arbeiten','Büro','Die Strömung verläuft über dem Schreibtisch.'],
+  ['einkaufen','Laden','Die Luft verteilt sich entlang der Regalreihen.']
+];
+const rows=[0,147];
+const steps=[['Besichtigung','Wir schauen uns die Fensterflächen an und fragen, wann und wie viele Menschen den Raum nutzen.'],['Planung','Wir zeichnen die Position der Geräte ein und gehen die Leitungswege vor Ort mit dir durch.'],['Montage','Nach dem Einbau richten wir die Steuerung für deine Räume ein und erklären die Bedienung.']];
+---
+<section class="block split air" id="erlebnis" data-scene="schlafen">
+  <div class="copy">
+    <p class="kicker">Klima- &amp; Kältetechnik / München</p>
+    <h1>Raum für<br/><em>frische Luft.</em></h1>
+    <p class="lead">{d.lead}</p>
+    <Choices label="Raum auswählen" items={rooms}/>
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 540 440" role="img" aria-label="Räumliche Skizze mit bewegten blauen Linien für die Luftverteilung" stroke-linecap="round" stroke-linejoin="round" stroke="#5486af" fill="#ecf7ff" stroke-width="1.5">
+      <path d="M37 275 270 167 503 275 270 394Z" fill="#e1eff9"/>
+      <path d="M37 275V105L270 10V167Z" fill="#fff"/><path d="M270 10 503 105V275L270 167Z" fill="#d0e6f8"/>
+      <path d="M37 275v11L270 406 503 286V275L270 394Z" fill="#a8c9e6"/>
+      <path d="M316 67 463 128V245L316 179Z" fill="#f3fbff"/>
+      <path d="M365 87V201M415 108V223M316 123 463 188"/>
+      <g fill="#fff"><path d="M100 104 211 59 226 66 225 96 114 142 100 134Z"/><path d="M114 142V112L226 66M114 112l-14-8"/><path d="M123 131 217 92" stroke="#2475ac" stroke-width="4"/></g>
+      <g class="bed">
+        <path d="M80 267v-68l132-60v69Z" fill="#a1c8e3"/>
+        <path d="M80 268v-37l132-59 175 78v37L252 354Z" fill="#fff"/>
+        <path d="M80 231 252 313 387 250M252 313v41"/>
+        <path d="M96 228 144 205 178 219 130 243ZM153 202 203 181 236 195 187 217Z" fill="#e9f5fc"/>
+        <path d="M138 260 271 198 365 240 231 304v35l-93-45Z" fill="#94c2e6"/>
+        <path d="M348 215V171L394 151 437 171V215L392 235Z" fill="#fff"/>
+        <path d="M348 171 392 191 437 171M392 191V235"/>
+        <path d="M391 163V120M366 131l9-29h29l10 29Z" fill="#fcf1c8"/>
+      </g>
+      <g class="office">
+        <path d="M139 239v63M259 178v70M406 248v63M278 314v56" stroke-width="6"/>
+        <path d="M135 238 260 178 410 246 278 314Z" fill="#fff"/>
+        <path d="M241 211v-71l85 38v73Z" fill="#aad4f5"/>
+        <path d="M201 238 229 226 280 250 251 263Z"/>
+        <path d="M120 293v-72l63 28v73l62-33 1-30-63 25V249L120 221Z" fill="#619cd2"/>
+        <path d="M182 308v40m-23 6 23-6 28 5" stroke-width="5"/>
+      </g>
+      <g class="shop">
+        {rows.map(x=><g transform={'translate('+x+' '+x*.47+')'}>
+          <path d="M97 201 219 143 257 160V238L135 296 97 279Z" fill="#fff"/>
+          <path d="M97 201 135 218 257 160M135 218v78M135 244 257 186M135 270 257 212"/>
+          {[0,1,2,3].map(n=><path d={'M'+(147+27*n)+' '+(220-13*n)+'v15l14-6v-15Z'} fill="#87b2db"/>)}
+        </g>)}
+      </g>
+      {rooms.map(([id],i)=><g class={id} fill="none" stroke="#1582dc">
+        {[0,1,2,3,4].map(n=><path class="stream" d={`M${120+n*21} ${142-n*9} C${198+n*19} ${191-n*9} ${280+i*55} ${54+i*27} ${338+n*22-i*35} ${236+i*50-n*6}`} style={'animation-delay:-'+n*.25+'s'}/>)}
+      </g>)}
+    </svg>
+    <div aria-live="polite">
+      {rooms.map(([key,label,copy],i)=><p data-panel={key} hidden={i!==0}><b>0{i+1} &nbsp; {label}</b> {copy}</p>)}
+    </div>
+  </div>
+</section>
+<section class="block" id="profil">
+  <p class="kicker">Von der Skizze zur Anlage</p><h2>Jeder Raum hat<br/>seinen eigenen Rhythmus.</h2>
+  <div class="steps">{steps.map(([name,detail],i)=><article><span>0{i+1}</span><h3>{name}</h3><p>{detail}</p></article>)}</div>
+  <small>Die Luftwege in der Illustration sind schematisch dargestellt.</small>
+</section>
+<style>
+:global(.luftlinie .symbol){clip-path:none;background:repeating-linear-gradient(currentColor 0 3px,transparent 3px 7px);border-radius:50%;transform:rotate(-25deg);color:var(--accent)}
+.air{min-height:clamp(580px,51vw,900px);background:linear-gradient(115deg,#f1f8fe 40%,#d1e8fa);padding-block:3.5vw 6vw}
+h1,h2{font-weight:420;letter-spacing:-.07em}
+h1{font-size:clamp(41px,6.2vw,110px)}
+em{color:#1067a9;font-style:normal}
+.diagram svg{width:100%;filter:drop-shadow(0 26px 26px #3376b11c)}
+.diagram p{font-size:15px;margin-top:12px}
+.diagram b{margin-right:10px;font-weight:600}
+.office,.shop,.bed,.schlafen,.arbeiten,.einkaufen{display:none}
+[data-scene=schlafen] :is(.bed,.schlafen),[data-scene=arbeiten] :is(.office,.arbeiten),[data-scene=einkaufen] :is(.shop,.einkaufen){display:block}
+.stream{stroke-dasharray:10 7;stroke-width:3;animation:air 3s linear infinite}
+@keyframes air{to{stroke-dashoffset:-136}}
+#profil{background:#092c50;color:#eef8ff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin-block:60px}
+article{border-top:1px solid #fff4;padding-top:20px}
+article span,small{color:#addbff}
+h3{margin:18px 0}
+@media(max-width:760px){.air{padding-block:36px 64px;gap:8px}.steps{grid-template-columns:1fr}h1{font-size:13vw}}
+</style>

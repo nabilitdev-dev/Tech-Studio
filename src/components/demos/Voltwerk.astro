@@ -1,0 +1,84 @@
+---
+import type { Design } from "../../lib/designs";
+import Photo from "./Photo.astro";
+import Choices from "./Choices.astro";
+interface Props { design: Design }
+const { design: d } = Astro.props;
+
+const variants = [
+  ['solar','Solardach','Die Module auf dem Dach erzeugen Strom für die Geräte im Haus.'],
+  ['laden','Wallbox','Ein eigener Ladepunkt versorgt dein Elektroauto in der Einfahrt.'],
+  ['beide','Beides','Das Energiemanagement kann überschüssigen Solarstrom an die Wallbox weitergeben.']
+];
+const steps = [
+  ['Bestand prüfen','Wir sehen uns Zählerschrank, Dach und Leitungswege bei dir vor Ort an.'],
+  ['Anlage planen','Du erhältst einen Plan mit Anschlüssen, Ladepunkt und Platz für spätere Erweiterungen.'],
+  ['In Betrieb nehmen','Nach der Montage erklären wir dir die Verbrauchsanzeige und die Steuerung deiner Anlage.']
+];
+---
+<section class="intro">
+  <div class="topline"><h1>Energie.<br/>Weitergedacht.</h1><div><p class="lead">{d.lead}</p><a class="action" href="#erlebnis">{d.action}</a></div></div>
+  <div class="plant"><Photo id={d.id} alt="Elektriker bei der Arbeit am Schaltschrank"/><span>01 / 03 &nbsp; Gebäudetechnik</span></div>
+</section>
+<section class="block split" id="erlebnis" data-scene="solar">
+  <div>
+    <p class="kicker">01 — Gebäudemodell</p><h2>Dein Haus.<br/>Dein Strom.</h2>
+    <p class="lead">Wähle die Bausteine für dein Zuhause.</p>
+    <Choices label="Ausstattung wählen" items={variants}/>
+    <div aria-live="polite">
+      {variants.map(([id,,desc],i)=><p class="note" data-panel={id} hidden={i!==0}>{desc}</p>)}
+    </div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 540 410" role="img" aria-label="Gebäude mit wählbarer Solaranlage und Ladestation" stroke-linejoin="round" stroke="#48443d" stroke-width="1.5">
+      <path d="M22 273 274 143 518 269 267 397Z" fill="#e8e6e2"/>
+      <path d="M90 164 180 65 270 164V332L90 240Z" fill="#f3f2ee"/>
+      <path d="M90 164 180 65 271 170 270 332 90 240Z" fill="#d2cfc8"/>
+      <path d="M270 170 450 78V240L270 332Z" fill="white"/>
+      <path d="M180 65 359 14 450 78 270 170Z" fill="#bbb9b0"/>
+      <path d="M119 254V167L160 188V275M185 200 239 227V273L185 246Z" fill="#faf8ef"/>
+      <path d="M301 190 420 129V201L301 262Z" fill="#b7c3c4"/>
+      <path d="M341 169V242M380 149V222M176 283l-55 28M256 325l-55 28" fill="none"/>
+      <g class="solar"><path d="M211 70 349 26 414 77 278 141Z" fill="#353b3d"/>
+        <path d="M245 59 311 125M279 48 346 109M314 37 380 93M244 105 382 52" stroke="white" fill="none"/>
+        <path class="power" d="M331 124V266L395 300" stroke-width="4" stroke="#b48b37" fill="none"/>
+      </g>
+      <g class="charger"><path d="M393 224l24-12 10 5V308L402 320 393 315Z" fill="#48443d"/><path d="M402 229 427 217V308L402 320Z" fill="white"/>
+        <path d="M411 240 419 236 413 250 421 246 411 264" stroke-width="2.5" fill="none"/>
+        <path d="M425 252q48 70 32 7q-8-28-27-27" fill="none" stroke-width="5"/>
+      </g>
+    </svg>
+    <figcaption>Systemansicht &nbsp; / &nbsp; Einfamilienhaus</figcaption>
+  </figure>
+</section>
+<section id="profil" class="block process">
+  <p class="kicker">02 — Elektroplanung</p><h2>Vom Hausanschluss bis zur Einfahrt.</h2>
+  {steps.map(([title,text],i)=><div><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></div>)}
+</section>
+<style>
+:global(.voltwerk .mast){padding-top:24px}
+:global(.voltwerk .symbol){clip-path:polygon(0 0,32% 0,52% 56%,70% 0,100% 0,62% 100%,38% 100%)}
+@media(min-width:761px){:global(.voltwerk .mast nav){color:var(--paper);background:var(--ink);border-radius:60px;padding:3px 26px}}
+.intro{padding:3vw var(--pad) 0}
+.topline{display:flex;align-items:end;justify-content:space-between;gap:26px;margin:0 0 3vw}
+h1,h2{font-weight:300;letter-spacing:-.075em}
+h1{font-size:clamp(39px,7vw,135px);line-height:.98}
+.lead{max-width:31ch;margin:0 0 22px}
+.action{padding-block:11px}
+.plant{position:relative}
+.plant :global(img){width:100%;height:clamp(290px,36vw,720px);border-radius:clamp(34px,6vw,92px);object-position:center 38%;filter:grayscale(1)}
+.plant span{position:absolute;bottom:10%;left:6%;color:white;font:13px monospace;letter-spacing:.04em}
+figure{background:#fcfcfa;border-radius:44px;padding:5%;text-align:center}
+figcaption{font:12px monospace;letter-spacing:.05em}
+#erlebnis .lead{margin-top:24px}
+.solar,.charger{transition:opacity .4s}
+[data-scene="solar"] .charger,[data-scene="laden"] .solar{opacity:0}
+[data-scene="solar"] .power{display:none}
+.power{stroke-dasharray:6 6;animation:power 1s linear infinite}
+@keyframes power{to{stroke-dashoffset:-24}}
+.process{background:var(--ink);color:var(--paper);border-radius:5vw 5vw 0 0}
+.process h2{max-width:18ch;margin-bottom:58px}
+.process div{display:grid;grid-template-columns:10% 42% 48%;border-top:1px solid #fff5;padding:28px 0}
+.process span{font:14px monospace}
+@media(max-width:760px){.topline{display:block;margin:30px 0}.topline .lead{margin-top:22px}h1{font-size:10.1vw}.process div{grid-template-columns:16% 84%;gap:12px 0}.process div p{grid-column:2}}
+</style>

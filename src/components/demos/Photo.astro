@@ -1,0 +1,12 @@
+---
+import { getImage } from 'astro:assets';
+import mountain from '../../assets/nordgrat.png';
+const photos = import.meta.glob<string>(['../../assets/design-photos/*.webp','!../../assets/design-photos/kern.webp'],{ eager:true,query:'?url',import:'default' });
+interface Props { id: string; alt: string; lazy?: boolean; class?: string }
+const { id, alt, lazy, class: name } = Astro.props;
+const src = id === 'nordgrat'
+  ? (await getImage({src: mountain, width: 1800, format: 'webp', quality: 85})).src
+  : photos['../../assets/design-photos/' + id + '.webp'];
+if (!src) throw new Error('Missing design photo ' + id);
+---
+<img src={src} class={name} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" />

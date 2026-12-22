@@ -1,0 +1,69 @@
+---
+import type { Design } from "../../lib/designs";
+interface Props { design: Design }
+const { design: d } = Astro.props;
+
+const reasons=['Prophylaxe','Kontrolltermin','Erstgespräch'];
+const days=[['Montag','08.00','11.30','15.00'],['Dienstag','09.30','14.00','17.30'],['Donnerstag','10.00','12.15','16.30']];
+---
+<section class="welcome">
+  <div class="welcome-copy">
+    <p class="kicker">Zahnarztpraxis am Isarufer</p>
+    <h1>Zeit für dein<br/><em>Lächeln.</em></h1>
+    <p class="lead">{d.lead}</p>
+    <a class="action" href="#erlebnis">{d.action}</a>
+  </div>
+  <a class="slip" href="#erlebnis"><span class="star" aria-hidden="true">✦</span><div><small>Terminbeispiel</small><strong>Prophylaxe</strong><span>Dienstag &nbsp; · &nbsp; 09.30 Uhr</span></div><b>↗</b></a>
+</section>
+<section class="block split" id="erlebnis">
+  <div><p class="kicker">Terminwahl / Demo</p><h2>Welcher Tag passt dir?</h2>
+  <p class="lead">Wähle eine Behandlung und eine Uhrzeit. Die Termine sind Beispiele. Es wird keine Buchung ausgelöst.</p></div>
+  <div class="appointment">
+    <label for="reason">Behandlung</label>
+    <select id="reason">{reasons.map(reason=><option>{reason}</option>)}</select>
+    <div role="group" aria-label="Beispielzeiten">
+      {days.map(([day,...times])=><div class="times"><strong>{day}</strong>{times.map(t=><button data-slot={day+' · '+t+' Uhr'} aria-pressed="false" aria-label={day+' '+t+' Uhr'}>{t}</button>)}</div>)}
+    </div>
+    <p id="selection" aria-live="polite">Noch keine Uhrzeit gewählt.</p>
+  </div>
+</section>
+<section class="block" id="profil"><span aria-hidden="true">✦</span><h2>Erst einmal ankommen.</h2><p class="lead">In unserer Praxis an der Isar beginnt der erste Termin mit einem Gespräch. Wir hören zu, erklären die Untersuchung und nehmen uns Zeit für deine Fragen.</p></section>
+<script>
+  const slots = document.querySelectorAll<HTMLButtonElement>('[data-slot]');
+  const treatment = document.querySelector<HTMLSelectElement>('#reason')!;
+  const result = document.querySelector<HTMLElement>('#selection')!;
+  treatment.addEventListener('change', () => {
+    slots.forEach(slot => slot.setAttribute('aria-pressed','false'));
+    result.textContent = treatment.value + ' · Bitte wähle eine Uhrzeit.';
+  });
+  slots.forEach(slot=>slot.addEventListener('click',()=>{
+    slots.forEach(other=>other.setAttribute('aria-pressed',String(other===slot)));
+    result.textContent = treatment.value + ' · ' + slot.dataset.slot + ' (Demo)';
+  }));
+</script>
+<style>
+:global(.aurea .brand){font:normal 34px var(--serif)}
+:global(.aurea .symbol){clip-path:none;background:none;width:auto;height:auto;color:#794cbc}
+:global(.aurea .symbol)::after{content:'✦'}
+.welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:7vw var(--pad);min-height:clamp(530px,48vw,880px);background:linear-gradient(85deg,#f2f0ebff,#f2f0ebe6 29%,#efe4d828 70%),url('../../assets/design-photos/aurea.webp') center 53%/cover}
+h1,h2{font-weight:450}
+h1 em{font-family:var(--serif);font-weight:400}
+.lead{max-width:34ch}
+.slip{display:flex;gap:16px;align-items:center;align-self:end;background:#ffffffe3;backdrop-filter:blur(16px);border:1px solid #fff9;border-radius:20px;padding:24px;color:var(--ink);font-size:14px;min-width:290px;transition:transform .35s}
+.slip:hover{transform:translateY(-6px)}
+.star{font-size:23px;border-radius:50%;background:#e8dcfa;color:#6730a6;width:48px;display:grid;place-items:center;height:48px}
+.slip b{margin-left:auto}
+.slip strong{display:block;font-size:20px}
+.appointment{min-width:0;background:#fffdf9;border:1px solid #42232b23;border-radius:22px;padding:clamp(18px,3vw,60px)}
+label{display:block;font-size:14px}
+select{display:block;width:100%;margin:12px 0 24px;padding:12px;border:1px solid #ccc5bb;background:white;border-radius:10px;font:inherit;color:inherit}
+.times{display:flex;gap:8px;align-items:center;padding:15px 0;border-top:1px solid #42232b23;flex-wrap:wrap}
+.times strong{flex:1;font-size:14px}
+.times button{background:#eee7fa;padding:10px 12px;border-radius:9px;color:#56268d;min-height:44px}
+.times button[aria-pressed=true]{color:white;background:#522478}
+#selection{margin-top:14px;font-weight:550;min-height:3em}
+#profil{text-align:center;background:var(--ink);color:var(--paper)}
+#profil span{font-size:60px;color:#e8cdff}
+#profil .lead{margin:22px auto 0;max-width:49ch}
+@media(max-width:760px){.welcome{flex-direction:column;align-items:start;padding-block:44px;min-height:660px;background:linear-gradient(#f2f0eb,#f2f0ebe8 27%,transparent 72%),url('../../assets/design-photos/aurea.webp') 47% bottom/cover}.slip{min-width:0;padding:16px;gap:12px}.slip .star{width:36px;height:36px}.times strong{flex-basis:100%}}
+</style>

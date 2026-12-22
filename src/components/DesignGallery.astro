@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight, Monitor } from '@lucide/astro';
+import { designs, designPath, designPreview, designsPath, designInquiry, type Design } from '../lib/designs';
+import '../styles/design-gallery.css';
+interface Props { items?: Design[]; mode?: 'home' | 'gallery' | 'branch'; branch?: string }
+const { items = designs, mode = 'gallery', branch = '' } = Astro.props;
+const labels = ['Alle', 'Minimalistisch', 'Modern', 'Premium', 'Dunkel', 'Natürlich', 'Kreativ'];
+---
+<section class:list={['design-gallery', 'shell', 'design-gallery--' + mode]} id={mode === 'gallery' ? 'design-galerie' : 'designs'} aria-labelledby="gallery-title" data-design-gallery>
+  {mode !== 'gallery' && <div class="design-intro">
+    <div><p class="eyebrow"><span aria-hidden="true"></span> Designbeispiele</p>
+      <h2 id="gallery-title">{mode === 'home' ? 'So könnte deine Website aussehen.' : 'Eine Website in deinem Stil.'}</h2></div>
+    <p class="intro">Individuelles Design für individuelle Betriebe. Entdecke die Beispielentwürfe und finde eine Stilrichtung, die zu dir passt.</p>
+  </div>}
+  {mode === 'gallery' && <>
+    <h2 id="gallery-title" class="sr-only">Alle Designbeispiele</h2>
+    <div class="design-filters" hidden data-design-filters role="group" aria-label="Nach Designstil filtern">
+      {labels.map(label => <button type="button" data-filter={label} aria-pressed={label === 'Alle' ? 'true' : 'false'}>{label}</button>)}
+      <span data-design-count role="status">{items.length} Beispiele</span>
+    </div>
+  </>}
+  <div class="design-grid">
+    {items.map(item => <article class="design-card" data-design-card data-style={item.tags.join('|')}>
+      <a id={"beispiel-" + item.id} href={designPath(item.id) + (mode === 'home' ? '?von=start' : branch ? '?von=branche' : '')} class="design-card-link" data-design-open data-design-id={item.id}>
+        <div class="design-window" aria-hidden="true">
+          <div class="design-window-bar"><span><i></i><i></i><i></i></span><small>{item.name.toLowerCase()} / Entwurf</small><Monitor size={13}/></div>
+          <div class="design-thumb"><img src={designPreview(item.id)} width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+        </div>
+        <div class="design-card-info"><div><h3>{item.name}</h3><p>{item.industry} · {item.style}</p></div><span class="design-card-arrow"><ArrowUpRight size={20} aria-hidden="true"/><span class="sr-only">Onepager öffnen</span></span></div>
+      </a>
+    </article>)}
+  </div>
+  {mode !== 'gallery' && <div class="design-more">
+    {mode === 'branch' && <a class="button primary" href={designInquiry(items[0].id,branch)}>Ähnliche Website anfragen <ArrowUpRight size={17} aria-hidden="true"/></a>}
+    <a class="button design-outline" href={designsPath}>Alle Designs entdecken <ArrowUpRight size={17} aria-hidden="true"/></a>
+  </div>}
+  {mode === 'gallery' && <div class="design-outro"><h2>Dein Unternehmen ist einzigartig.<br/><em>Deine Website auch.</em></h2><p class="intro">Alle Entwürfe sind fiktive Beispiele. Farben, Schriften, Inhalte und Aufbau stimmen wir individuell auf deinen Betrieb ab.</p><a class="button primary" href={designInquiry('')}>Projekt anfragen <ArrowUpRight size={17} aria-hidden="true"/></a></div>}
+</section>
+<script>import '../scripts/design-gallery';</script>

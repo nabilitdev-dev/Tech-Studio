@@ -1,0 +1,104 @@
+---
+import type { Design } from "../../lib/designs";
+import Choices from "./Choices.astro";
+import Photo from "./Photo.astro";
+interface Props { design: Design }
+const { design: d } = Astro.props;
+
+const flow=[
+ ['eingang','1 · Eingang','Eine Nachricht kommt an','Die Anfrage landet im zentralen Postfach des Betriebs.','„Ich möchte eine Wallbox in meiner Garage installieren. Wann wäre eine Besichtigung möglich?“'],
+ ['sortiert','2 · Einordnen','Anliegen erkennen','Syntra schlägt einen Projekttyp vor und markiert die noch fehlenden Angaben.','Wallbox · Vor-Ort-Termin gewünscht · Adresse fehlt'],
+ ['kontakt','3 · Zuordnen','Vorgang anlegen','Das Team sieht die Anfrage in der Kundenübersicht und kann die Aufgabe übernehmen.','Lea M. / Elektromobilität / Aufgabe für die Einsatzplanung'],
+ ['entwurf','4 · Antworten','Antwort zur Freigabe','Das System legt eine Antwort im Entwurfsordner ab. Die Demo sendet keine Nachricht.','„Hallo Lea, gerne sehen wir uns die Garage an. An welcher Adresse dürfen wir den Termin einplanen?“']
+];
+---
+<section class="product">
+  <div class="pitch">
+    <p class="kicker">Syntra / Automatisierung</p><h1>Mehr Zeit für das, <em>was zählt.</em></h1>
+    <p class="lead">{d.lead}</p><a class="action" href="#erlebnis">{d.action}</a>
+  </div>
+  <div class="land">
+    <Photo id="nordgrat" alt=""/>
+    <svg viewBox="0 0 640 550" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 440C220 510 -17 203 206 189S701 -13 574 180C451 373 483 540 760 422" fill="none" stroke="#dcf900" stroke-width="8"/>
+    </svg>
+    <div class="inbox">
+      <div class="name"><b>✳ &nbsp; Syntra</b><span>Posteingang</span></div>
+      <article><span>LM</span><div><strong>Lea M.</strong><p>Ich möchte eine Wallbox in meiner Garage installieren. Wann wäre eine Besichtigung möglich?</p></div></article>
+      <div class="tag">↳ &nbsp; Projektanfrage · Elektrotechnik</div>
+      <a href="#erlebnis">Ablauf ansehen <span>↗</span></a>
+    </div>
+  </div>
+</section>
+<section class="block" id="erlebnis" data-scene="eingang">
+  <p class="kicker">Interaktive Demo</p><h2>Vom Posteingang zum <em>nächsten Schritt.</em></h2>
+  <div class="controls">
+    <Choices label="Arbeitsschritt" items={flow}/>
+    <button class="play" type="button" aria-pressed="false">Ablauf abspielen</button>
+  </div>
+  <div class="track" aria-hidden="true"></div>
+  <div aria-live="polite">
+    {flow.map(([key,,title,desc,detail],i)=><article data-panel={key} hidden={i!==0}>
+      <div><small>0{i+1} / 04</small><h3>{title}</h3><p>{desc}</p></div><blockquote>{detail}</blockquote>
+    </article>)}
+  </div>
+</section>
+<section class="block split" id="profil"><h2>Deine Werkzeuge, <em>verbunden.</em></h2><p class="lead">Syntra verbindet das E-Mail-Postfach mit Kundendaten und Kalender. Dein Team prüft den Antwortentwurf und entscheidet, wann die Nachricht rausgeht.</p></section>
+<script>
+  const play = document.querySelector<HTMLButtonElement>('.play')!;
+  const stages = [...document.querySelectorAll<HTMLButtonElement>('[data-option]')];
+  let timer: number | undefined;
+  function stop() {
+    window.clearInterval(timer);
+    timer = undefined;
+    play.textContent = 'Ablauf abspielen';
+    play.setAttribute('aria-pressed','false');
+  }
+  for (const stage of stages) stage.addEventListener('click', event => { if (event.isTrusted) stop(); });
+  play.addEventListener('click', () => {
+    if (timer !== undefined) return stop();
+    let index = 0;
+    stages[index].click();
+    play.textContent = 'Anhalten';
+    play.setAttribute('aria-pressed','true');
+    timer = window.setInterval(() => {
+      stages[++index].click();
+      if (index === stages.length - 1) stop();
+    }, 3200);
+  });
+  window.addEventListener('pagehide',stop);
+</script>
+<style>
+:global(.syntra .brand){font:normal 34px var(--serif)}
+:global(.syntra .symbol){clip-path:polygon(0 100%,32% 0,55% 0,23% 100%,42% 100%,74% 0,100% 0,68% 100%)}
+.product{display:grid;grid-template-columns:37% 1fr;gap:5vw;align-items:center;padding:3vw 0 5vw var(--pad)}
+h1,h2{font:400 clamp(44px,5.1vw,105px)/1.01 var(--serif);letter-spacing:-.05em}
+.action{background:var(--accent);color:var(--ink)}
+.land{isolation:isolate;position:relative;display:grid;place-items:center;min-height:clamp(470px,43vw,850px);border-radius:28px 0 0 28px;overflow:hidden;padding:7%;background:#a3b2ac}
+.land :global(img){position:absolute;inset:0;object-position:78% center;width:100%;height:100%;z-index:-2;opacity:.92}
+.land svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.inbox{background:#fffcf4f2;backdrop-filter:blur(16px);border:1px solid white;padding:clamp(16px,2.1vw,38px);border-radius:20px;max-width:470px;box-shadow:0 20px 60px #102e4755;font-size:clamp(14px,1.1vw,18px)}
+.name,.inbox a{display:flex;justify-content:space-between;align-items:center}
+.name{border-bottom:1px solid var(--rule);padding-bottom:20px}
+.name b{font:24px var(--serif)}
+.inbox article{display:flex;gap:15px;margin-top:24px}
+.inbox p{margin-top:7px}
+.inbox article span{background:#fee19e;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.tag{background:#e2eccb;padding:10px 14px;border-radius:8px;font-size:13px;margin:20px 0}
+.inbox a{font-weight:550}
+#erlebnis{background:#fff}
+h2{max-width:20ch;font-size:clamp(38px,4.7vw,80px)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:40px 0 22px}
+#erlebnis :global(.choices){margin:0}
+.play{background:var(--accent);color:var(--ink);border-radius:24px;padding:12px 20px;font-weight:550;min-height:44px}
+.track{height:5px;border-radius:4px;background:var(--paper);margin-bottom:20px;overflow:hidden}
+.track:before{content:'';display:block;width:25%;background:#83a317;height:100%;transition:width .6s ease}
+[data-scene=sortiert] .track:before{width:50%}
+[data-scene=kontakt] .track:before{width:75%}
+[data-scene=entwurf] .track:before{width:100%}
+#erlebnis :global(button[aria-pressed=true]){background:var(--ink);color:var(--accent)}
+#erlebnis article{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:clamp(22px,4vw,70px);border-radius:24px;align-items:center;background:var(--paper)}
+h3{margin:18px 0}
+blockquote{border-radius:16px;background:white;padding:28px;border-left:5px solid var(--accent)}
+@media(max-width:760px){.product,#erlebnis article{grid-template-columns:100%}.product{padding:42px var(--pad)}.land{padding:30px 12px;border-radius:18px;min-height:380px;margin-top:26px}.inbox article span{display:none}.inbox{max-width:100%}blockquote{padding:18px}}
+</style>

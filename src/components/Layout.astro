@@ -5,9 +5,10 @@ import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff
 import '../styles/site.css';
 import '../styles/pricing.css';
 import { automationPath, branchesPath, siteBase, publicURL } from '../lib/site-paths';
+import { designsPath } from '../lib/designs';
 interface Props {
   title?: string; description?: string; home?: boolean;
-  section?: 'services' | 'automation' | 'branches' | 'pricing';
+  section?: 'services' | 'automation' | 'branches' | 'pricing' | 'designs';
   service?: string;
   inquiryHref?: string;
 }
@@ -70,6 +71,7 @@ const serviceInfo = service && canonical && {
             <a class="nav-link" href={base + '#studio'} aria-current={home ? 'location' : undefined}>Studio</a>
             <a class="nav-link" href={base + '#leistungen'} aria-current={section === 'services' ? 'location' : undefined}>Leistungen</a>
             <a class="nav-link" href={branchesPath} aria-current={section === 'branches' ? 'location' : undefined}>Branchen</a>
+            <a class="nav-link" href={designsPath} aria-current={section === 'designs' ? 'location' : undefined}>Designs</a>
             <a class="nav-link" href={base + '#pakete'} aria-current={section === 'pricing' ? 'location' : undefined}>Pakete</a>
             <a class="nav-link" href={automationPath} aria-current={section === 'automation' ? 'location' : undefined}>Automatisierungen</a>
           </div>
@@ -103,6 +105,7 @@ const serviceInfo = service && canonical && {
         <nav aria-label="Fußzeile">
           <a href={base + '#leistungen'}>Leistungen</a>
           <a href={branchesPath}>Branchen</a>
+          <a href={designsPath}>Designs</a>
           <a href={base + '#pakete'}>Pakete</a>
           <a href={automationPath}>Automatisierungen</a>
           <a href={contact} data-open-inquiry>Kontakt</a>

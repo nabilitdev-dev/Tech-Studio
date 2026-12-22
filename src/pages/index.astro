@@ -6,20 +6,51 @@ import { industries } from '../lib/branchen';
 import { branchesPath } from '../lib/site-paths';
 import Pricing from '../components/Pricing.astro';
 import Inquiry from '../components/Inquiry.astro';
+import DesignGallery from '../components/DesignGallery.astro';
+import { designs, featuredDesigns } from '../lib/designs';
 const subjects = industries.map(({ slug, subject }) => [slug, subject]);
+const designNames = designs.map(({id,name}) => [id,name]);
 ---
-<Layout home><main id="inhalt"><StudioHero/><Services/><Pricing/><Inquiry/></main>
-  <script define:vars={{ subjects, branchesPath }}>
+<Layout home><main id="inhalt"><StudioHero/><Services/><DesignGallery mode="home" items={featuredDesigns}/><Pricing/><Inquiry/></main>
+  <script define:vars={{ subjects, branchesPath, designNames }}>
     // Bookmarks to the former home section still lead to the directory.
     if (location.hash === '#branchen') location.replace(branchesPath);
     const branch = new URLSearchParams(location.search).get('branche');
+    const design = new Map(designNames).get(new URLSearchParams(location.search).get('design'));
     const business = new Map(subjects).get(branch);
     const message = document.querySelector('#inquiry-form textarea');
+    // Keep an edited project idea only for the round trip through a design in this tab.
+    const draftKey = 'amin-studio:design-draft';
+    const original = message.value;
+    let edited = false;
+    try {
+      const saved = sessionStorage.getItem(draftKey);
+      sessionStorage.removeItem(draftKey);
+      if (saved && !original && (design || location.hash.startsWith('#beispiel-'))) {
+        const draft = JSON.parse(saved);
+        if (Date.now() - draft.time < 1800000 && typeof draft.text === 'string') {
+          message.value = draft.text;
+          edited = true;
+        }
+      }
+    } catch {}
+    message.addEventListener('input', () => { edited = true; });
+    document.addEventListener('click', event => {
+      if (!edited || !message.value || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!event.target.closest('[data-design-open],a[href$="/designs/"]')) return;
+      try { sessionStorage.setItem(draftKey, JSON.stringify({ text: message.value, time: Date.now() })); } catch {}
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        try { sessionStorage.removeItem(draftKey); } catch {}
+      }
+    });
     if (branch === 'andere') {
       document.querySelector('[data-idea-label]').textContent = 'Deine Branche und Projektidee';
       message.placeholder = 'In welcher Branche arbeitest du und was soll deine Website können?';
-    } else if (business && !message.value) {
-      message.value = 'Ich möchte eine Website für ' + business + ' erstellen lassen. ';
+    } else if ((business || design) && !message.value) {
+      message.value = (business ? 'Ich möchte eine Website für ' + business + ' erstellen lassen. ' : '') +
+        (design ? 'Mir gefällt das Design „' + design + '“. Ich möchte eine Website in einer ähnlichen Stilrichtung für mein Unternehmen umsetzen lassen. ' : '');
     }
   </script>
 </Layout>
