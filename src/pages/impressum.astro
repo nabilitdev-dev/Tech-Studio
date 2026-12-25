@@ -9,11 +9,12 @@ import Layout from '../components/Layout.astro';
       <h2>Anbieter</h2>
       <address>
         Nabil Amin<br/>
-        Amin Studio (Einzelunternehmen)<br/>
+        Nabil Tech Studio (Einzelunternehmen)<br/>
         Fritz-Walter-Straße 9d<br/>
         85375 Neufahrn b. Freising<br/>
         Deutschland
       </address>
+      <p>Amin Studio ist ein Angebot von Nabil Tech Studio.</p>
     </section>
     <section>
       <h2>Kontakt</h2>
@@ -30,7 +31,8 @@ import Layout from '../components/Layout.astro';
   .basis { color: var(--muted); font-size: 17px; margin-top: 12px }
   section { margin-top: 40px }
   h2 { font-size: 23px; margin-bottom: 12px }
-  address { font-style: normal; font-size: 17px; line-height: 1.7; color: var(--body); overflow-wrap: anywhere }
+  address, section p { font-style: normal; font-size: 17px; line-height: 1.7; color: var(--body); overflow-wrap: anywhere }
+  section p { margin-top: 14px }
   address a { display: inline-block; color: var(--ink); text-decoration: underline; text-underline-offset: 4px }
   address a:hover { color: var(--blue) }
 </style>

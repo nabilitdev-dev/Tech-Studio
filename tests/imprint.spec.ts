@@ -13,6 +13,7 @@ test('Das Impressum ist von jeder Seitenart direkt erreichbar', async ({ page })
   await page.locator('footer a[href="/impressum/"]').click();
   await expect(page).toHaveURL('/impressum/');
   await expect(page.getByRole('heading', { level: 1, name: 'Impressum' })).toBeVisible();
+  await expect(page.locator('main address').first()).toContainText('Nabil Tech Studio');
   await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
   await expect(page.locator('main a[href^="tel:"]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
