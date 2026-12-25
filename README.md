@@ -16,7 +16,7 @@ Die Projektanfrage führt mit `?branche=<slug>#kontakt` zur Startseite. Mit Java
 
 Bei GitHub Pages übergibt der vorhandene Workflow `--site` und `--base`. Ohne diese Parameter verwenden Canonicals und `sitemap.xml` die Projektadresse auf GitHub Pages. Für eine eigene Domain beim Build `npm run build -- --site https://example.org` mit der tatsächlichen Domain ausführen. Die Sitemap enthält die Startseite, den Paketvergleich, 21 Themen, die Branchenübersicht, sieben Branchenseiten sowie die Designgalerie und elf Designseiten.
 
-GitHub Pages liefert nur statische Dateien aus. Für den Formularversand ist der Node-Betrieb mit SMTP oder ein separat eingerichteter Formulardienst erforderlich.
+GitHub Pages führt kein PHP aus. Das Anfrageformular versendet dort nichts, und die Datenschutzerklärung zeigt mit `PUBLIC_HOSTING=github-pages` die passenden Texte.
 
 ## Designgalerie
 
@@ -35,7 +35,7 @@ npm run build
 node scripts/verify-designs.mjs
 ```
 
-Der zweite Build übernimmt die neuen Kartenbilder in `dist/client`. Für den Test einer statischen Veröffentlichung mit Projektpfad die Umgebungsvariable `DESIGN_BASE` auf denselben Pfad wie das Build-Argument `--base` setzen, beispielsweise `/Tech-Studio`. Die Prüfung verwendet nur den statischen Ausgabeordner. Die vollständigen Tests mit dem lokalen Node-Server laufen über `npm test`.
+Der zweite Build übernimmt die neuen Kartenbilder in `dist`. Für den Test einer statischen Veröffentlichung mit Projektpfad die Umgebungsvariable `DESIGN_BASE` auf denselben Pfad wie das Build-Argument `--base` setzen, beispielsweise `/Tech-Studio`. Die Prüfung verwendet nur den statischen Ausgabeordner. Die vollständigen Tests laufen über `npm test`.
 
 ## Lokal starten
 
@@ -46,16 +46,22 @@ npm ci
 npm run dev
 ```
 
-## Produktionsbetrieb
+## Veröffentlichung auf Hetzner Webhosting
 
-Die Werte aus `.env.example` als Umgebungsvariablen des Hostingdienstes oder in einer lokalen `.env` hinterlegen. `CONTACT_FROM` ist die beim Mailanbieter freigegebene Absenderadresse, `CONTACT_TO` das Postfach für Anfragen. Die E-Mail-Adresse des Besuchers wird als Reply-To gesetzt. Für SMTP über Port 465 `SMTP_SECURE=true` verwenden. Bei Port 587 werden Zugangsdaten über STARTTLS übertragen.
+Die Website besteht aus statischen Dateien. Nur `api/kontakt.php` läuft auf dem Server und übergibt Anfragen an [Resend](https://resend.com).
+
+1. In konsoleH PHP 8.1 oder neuer wählen und ein SSL-Zertifikat aktivieren. HTTP-Aufrufe auf HTTPS umleiten.
+2. Bei Resend einen API-Schlüssel mit der Berechtigung „Sending access“ anlegen.
+3. `hetzner-config.example.php` ausfüllen und auf dem Webhosting als `public_html/api/config.php` speichern. Die Datei nie in `public/` ablegen oder committen.
+4. Mit der tatsächlichen Domain bauen und den Inhalt von `dist/` per SFTP nach `public_html/` laden, einschließlich `api/.htaccess`:
 
 ```sh
-npm run build
-npm start
+npm run build -- --site https://example.org
 ```
 
-Der Node-Adapter liefert die statischen Seiten und verarbeitet das Formular unter `POST /api/kontakt`. `HOST` und `PORT` steuern die Bindung des Servers. Der Versand erfordert eine funktionierende SMTP-Konfiguration.
+`config.php` liegt nur auf dem Server. Beim Hochladen keine Option verwenden, die dort zusätzliche Dateien löscht. `https://<domain>/api/config.php` muss mit 403 antworten.
+
+Ohne bestätigte Domain stellt Resend nur an die Adresse des eigenen Resend-Kontos zu. Für einen eigenen Absender die Domain bei Resend anlegen, die angezeigten DNS-Einträge setzen und `contact_from` eintragen. Die Adresse des Besuchers steht als Antwortadresse in der E-Mail. Schlägt der Versand fehl, steht der Grund im PHP-Fehlerprotokoll.
 
 ## Abnahme
 
@@ -64,5 +70,11 @@ npm run check
 npm test
 ```
 
-Die Playwright-Tests nutzen unter Windows ein installiertes Edge, ansonsten Chromium (`npx playwright install chromium`). Sie starten den Produktionsserver auf Port 4437 und einen lokalen SMTP-Testserver auf Port 4547. Paketdaten für Preisvergleich, mobile Karten und Formular stehen in `src/lib/packages.ts`.
+Die Playwright-Tests nutzen unter Windows ein installiertes Edge, ansonsten Chromium (`npx playwright install chromium`). Sie starten die gebaute Website auf Port 4437. Paketdaten für Preisvergleich, mobile Karten und Formular stehen in `src/lib/packages.ts`. Die Paketnamen in `public/api/kontakt.php` müssen dazu passen, das prüft ein Test.
 
+Die Tests für `kontakt.php` laufen nur, wenn `TEST_URL` auf einen Server mit PHP zeigt. Dafür `dist/` in einen temporären Ordner kopieren und dort `api/config.php` mit `resend_api_key` = `test-key`, `contact_to` = `anfragen@example.test`, `contact_from` = `studio@example.test` und `api_url` = `http://127.0.0.1:4547` anlegen. Der Test ersetzt Resend unter dieser Adresse, es wird keine E-Mail versendet.
+
+```sh
+php -S 127.0.0.1:4438 -t <Ordner>
+TEST_URL=http://127.0.0.1:4438 npx playwright test
+```

@@ -6,16 +6,15 @@ export default defineConfig({
   testDir: './tests',
   workers: 1,
   timeout: 20000,
-  use: { baseURL: 'http://127.0.0.1:4437', channel },
+  use: { baseURL: process.env.TEST_URL || 'http://127.0.0.1:4437', channel },
   projects: [
     { name: 'Desktop', use: { viewport: { width: 1440, height: 940 } } },
     { name: 'Smartphone', use: { ...devices['Pixel 7'], defaultBrowserType: 'chromium', channel } }
   ],
-  webServer: {
-    command: 'node dist/server/entry.mjs',
+  // TEST_URL points to a running server with PHP and also enables the PHP tests (see README).
+  webServer: process.env.TEST_URL ? undefined : {
+    command: 'npx astro preview --host 127.0.0.1 --port 4437',
     url: 'http://127.0.0.1:4437',
-    reuseExistingServer: false,
-    env: { HOST:'127.0.0.1', PORT:'4437', SMTP_HOST:'127.0.0.1', SMTP_PORT:'4547', SMTP_SECURE:'false', SMTP_USER:'', CONTACT_FROM:'studio@example.test', CONTACT_TO:'anfragen@example.test' }
+    reuseExistingServer: false
   }
 });
-

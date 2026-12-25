@@ -210,7 +210,7 @@ h1 em { color: #c9cdd5; background: linear-gradient(105deg, #eceef2 3%, #a4a9b5 
 
 /* Contact and footer */
 .inquiry { border-top: 1px solid var(--line); padding-block: var(--section); background: radial-gradient(ellipse at 12% 0%, #151720, transparent 55%) }
-.inquiry:only-child, .result { min-height: 85svh; padding-top: calc(var(--header-space) + 72px) }
+.inquiry:only-child { min-height: 85svh; padding-top: calc(var(--header-space) + 72px) }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
 .contact-copy h2 { font-size: clamp(56px, 5.5vw, 72px); margin: 22px 0 }
 .contact-copy > p:last-child { color: var(--muted); font-size: 17px; max-width: 340px; line-height: 1.55 }
@@ -234,8 +234,6 @@ footer { border-top: 1px solid var(--line) }
 .footer-inner > a { flex: none }
 .footer-inner nav { display: flex; gap: 24px }
 .footer-inner > a:last-child { gap: 7px }
-.result { padding-bottom: 90px }
-.result p { margin-block: 20px 28px }
 
 /* Compact navigation. Without scripts all links remain on a second row. */
 @media (max-width: 1080px) {

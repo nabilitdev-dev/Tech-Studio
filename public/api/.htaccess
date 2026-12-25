@@ -1,0 +1,4 @@
+# Settings are only for kontakt.php, never for visitors.
+<Files "config.php">
+  Require all denied
+</Files>

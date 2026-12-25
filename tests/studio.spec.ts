@@ -1,30 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SMTPServer } from 'smtp-server';
 import { packages } from '../src/lib/packages';
-
-let smtp: SMTPServer;
-let rejectMail = false;
-let received = '';
-test.beforeAll(async () => {
-  smtp = new SMTPServer({
-    disabledCommands: ['AUTH', 'STARTTLS'], authOptional: true, logger: false,
-    onData(stream, _session, callback) {
-      let mail = '';
-      stream.on('data', chunk => { mail += chunk; });
-      stream.on('error', callback);
-      stream.on('end', () => {
-        if (rejectMail) return callback(new Error('Temporarily rejected for this test'));
-        received = mail;
-        callback();
-      });
-    }
-  });
-  await new Promise<void>((resolve, reject) => {
-    smtp.once('error', reject);
-    smtp.listen(4547, '127.0.0.1', resolve);
-  });
-});
-test.afterAll(async () => { await new Promise<void>(resolve => smtp.close(resolve)); });
 
 test('Paketwahl, offene Anfrage und responsives Layout', async ({page}) => {
   await page.goto('/');
@@ -166,51 +141,12 @@ test('Reduzierte Bewegung und Tastaturbedienung', async ({page}) => {
   await expect(page).toHaveURL(/#pakete$/);
 });
 
-test('SMTP-Fehler, erneuter Versand und tatsächlicher Nachrichteneingang', async ({page}) => {
-  received = '';
-  await page.goto('/paket/business/');
-  await page.getByLabel('Dein Name').fill('Mara Beispiel');
-  await page.getByLabel('E-Mail-Adresse').fill('mara@example.test');
-  await page.getByLabel('Deine Projektidee').fill('Eine Website fuer meinen Betrieb.');
-  const send = page.getByRole('button', {name:'Anfrage senden'});
-  rejectMail = true;
-  try {
-    await send.click();
-    await expect(page.getByRole('status')).toContainText('nicht versendet');
-    await expect(page.getByLabel('Deine Projektidee')).toHaveValue('Eine Website fuer meinen Betrieb.');
-    await expect(page.getByLabel('Paket', {exact:true})).toHaveValue('business');
-  } finally { rejectMail = false; }
-  await send.click();
-  await expect(page.getByRole('status')).toContainText('angekommen');
-  expect(received).toContain('mara@example.test');
-  expect(received).toContain('Paket: Business');
-  expect(received).toContain('Eine Website fuer meinen Betrieb.');
-  await expect(page.getByLabel('Dein Name')).toHaveValue('');
-});
-
-test('Server prüft auch direkt gesendete Formulardaten', async ({request}) => {
-  for (const changes of [{paket:'falsch'}, {email:'ungueltig'}, {name:''}, {idee:''}]) {
-    const response = await request.post('/api/kontakt', {
-      form: {name:'Mara',email:'mara@example.test',idee:'Website',paket:'basic',...changes},
-      headers: {Accept:'application/json'}
-    });
-    expect(response.status()).toBe(400);
-  }
-  expect((await request.get('/api/kontakt')).status()).toBe(405);
-});
-
-test('Statisches HTML und Kontaktformular ohne JavaScript', async ({browser, baseURL}) => {
+test('Statisches HTML und Paketwahl ohne JavaScript', async ({browser, baseURL}) => {
   const page = await browser.newPage({javaScriptEnabled:false,baseURL});
   try {
     await page.goto('/');
     await expect(page.getByRole('heading', {level:1})).toContainText('Webdesign');
     await page.getByRole('link', {name:'Beratung anfragen', exact:true}).click();
     await expect(page.getByLabel('Paket', {exact:true})).toHaveValue('enterprise');
-    await page.getByLabel('Dein Name').fill('Mara');
-    await page.getByLabel('E-Mail-Adresse').fill('mara@example.test');
-    await page.getByLabel('Deine Projektidee').fill('Unsere erste Website.');
-    await page.getByRole('button', {name:'Anfrage senden'}).click();
-    await expect(page.getByRole('heading', {level:1})).toContainText('Dank');
   } finally { await page.close(); }
 });
-

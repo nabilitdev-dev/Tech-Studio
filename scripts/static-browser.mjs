@@ -5,7 +5,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../dist/client/',import.meta.url));
+const root = fileURLToPath(new URL('../dist/',import.meta.url));
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.xml':'application/xml'};
 export const designs = JSON.parse(await readFile(new URL('../src/lib/designs.json',import.meta.url),'utf8'));
 

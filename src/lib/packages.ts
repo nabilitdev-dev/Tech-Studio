@@ -29,7 +29,3 @@ export const comparison = [
   ['CRM-Anbindung', '–', '–', 'Individuell'],
   ['Individuelle KI-Workflows', '–', '–', '✓']
 ] as const;
-
-export function isPackage(value: string) {
-  return packages.some(item => item.id === value);
-}

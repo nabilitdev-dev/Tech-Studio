@@ -71,11 +71,14 @@ jobs:
           ${{ steps.detect-package-manager.outputs.runner }} astro build \
             --site "${{ steps.pages.outputs.origin }}" \
             --base "${{ steps.pages.outputs.base_path }}"
+        env:
+          # Selects the matching texts in the privacy policy. PHP does not run on Pages.
+          PUBLIC_HOSTING: github-pages
         working-directory: ${{ env.BUILD_PATH }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ env.BUILD_PATH }}/dist/client
+          path: ${{ env.BUILD_PATH }}/dist
 
   deploy:
     environment:
