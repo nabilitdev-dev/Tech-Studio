@@ -50,13 +50,13 @@ npm run dev
 
 Die Website besteht aus statischen Dateien. Nur `api/kontakt.php` läuft auf dem Server und übergibt Anfragen an [Resend](https://resend.com).
 
-1. In konsoleH PHP 8.1 oder neuer wählen und ein SSL-Zertifikat aktivieren. HTTP-Aufrufe auf HTTPS umleiten.
+1. In konsoleH PHP 8.1 oder neuer wählen und ein SSL-Zertifikat für die Domain mit `www` installieren. `public/.htaccess` leitet auf HTTPS und die Adresse ohne `www` um.
 2. Bei Resend einen API-Schlüssel mit der Berechtigung „Sending access“ anlegen.
 3. `hetzner-config.example.php` ausfüllen und auf dem Webhosting als `public_html/api/config.php` speichern. Die Datei nie in `public/` ablegen oder committen.
-4. Mit der tatsächlichen Domain bauen und den Inhalt von `dist/` per SFTP nach `public_html/` laden, einschließlich `api/.htaccess`:
+4. Mit der tatsächlichen Domain bauen und den Inhalt von `dist/` per SFTP nach `public_html/` laden, einschließlich `.htaccess` und `api/.htaccess`:
 
 ```sh
-npm run build -- --site https://example.org
+npm run build -- --site https://aminstudio.de
 ```
 
 `config.php` liegt nur auf dem Server. Beim Hochladen keine Option verwenden, die dort zusätzliche Dateien löscht. `https://<domain>/api/config.php` muss mit 403 antworten.
