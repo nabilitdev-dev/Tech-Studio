@@ -13,6 +13,7 @@ test('Die Datenschutzerklärung ist von jeder Seitenart direkt erreichbar', asyn
   await page.locator('footer a[href="/datenschutz/"]').click();
   await expect(page).toHaveURL('/datenschutz/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Datenschutz\u00ad?erklärung$/);
+  await expect(page.locator('main address').first()).toContainText('Nabil Tech Studio');
   await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
   await expect(page.locator('main a[href="/impressum/"]')).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Widerspruchsrecht' })).toBeVisible();
