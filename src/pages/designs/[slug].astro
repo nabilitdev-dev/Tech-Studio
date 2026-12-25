@@ -1,7 +1,7 @@
 ---
 import { ArrowLeft, ArrowUpRight, ArrowUp, Menu, X } from '@lucide/astro';
 import { designs, designPath, designsPath, designInquiry, type Design } from '../../lib/designs';
-import { siteBase, publicURL, branchPath, imprintPath } from '../../lib/site-paths';
+import { siteBase, publicURL, branchPath, imprintPath, privacyPath } from '../../lib/site-paths';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../../styles/onepager.css';
 import Voltwerk from '../../components/demos/Voltwerk.astro';
@@ -58,7 +58,7 @@ const title = d.name + ' · ' + d.industry + ' – Designbeispiel von Amin Studi
     </header>
     <main id="inhalt"><Demo design={d}/></main>
     <footer id="ausklang">
-      <div><strong>{d.name}</strong><p>Fiktiver Beispielentwurf für {d.industry}</p><p><a href={imprintPath}>Impressum von Amin Studio</a></p></div>
+      <div><strong>{d.name}</strong><p>Fiktiver Beispielentwurf für {d.industry}</p><p><a href={imprintPath}>Impressum von Amin Studio</a></p><p><a href={privacyPath}>Datenschutz bei Amin Studio</a></p></div>
       <a data-request href={designInquiry(d.id)}>Ähnliche Website bei Amin Studio anfragen <ArrowUpRight size={20}/></a>
       <a class="up" href="#oben" aria-label="Nach oben"><ArrowUp size={21}/></a>
     </footer>

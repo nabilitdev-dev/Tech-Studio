@@ -3,6 +3,7 @@ import { hub, servicePages } from './topics';
 export const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const automationPath = siteBase + '/Automatisierung';
 export const imprintPath = siteBase + '/impressum/';
+export const privacyPath = siteBase + '/datenschutz/';
 export const branchesPath = siteBase + '/branchen/';
 export const branchPath = (slug: string) => branchesPath + slug + '/';
 

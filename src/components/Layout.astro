@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowUp, Menu, X } from '@lucide/astro';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 import '../styles/pricing.css';
-import { automationPath, branchesPath, imprintPath, siteBase, publicURL } from '../lib/site-paths';
+import { automationPath, branchesPath, imprintPath, privacyPath, siteBase, publicURL } from '../lib/site-paths';
 import { designsPath } from '../lib/designs';
 interface Props {
   title?: string; description?: string; home?: boolean;
@@ -110,6 +110,7 @@ const serviceInfo = service && canonical && {
           <a href={automationPath}>Automatisierungen</a>
           <a href={contact} data-open-inquiry>Kontakt</a>
           <a href={imprintPath}>Impressum</a>
+          <a href={privacyPath}>Datenschutz</a>
         </nav>
         <a href="#oben">Nach oben <ArrowUp size={15} aria-hidden="true"/></a>
       </div>

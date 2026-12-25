@@ -59,7 +59,7 @@ test('Alle Themen sind ohne JavaScript erreichbar und haben eigene Inhalte', asy
     }
     expect([titles.size, descriptions.size, headings.size]).toEqual([30,30,30]);
     for (const link of links) expect(['/', '/branchen/', '/leistungen-und-preise/', '/Automatisierung', '/Automatisierung/', ...details, ...branches,
-      '/paket/basic/', '/paket/business/', '/paket/enterprise/', '/designs/', ...designs.map(d => '/designs/' + d.id + '/')]).toContain(link);
+      '/paket/basic/', '/paket/business/', '/paket/enterprise/', '/datenschutz/', '/designs/', ...designs.map(d => '/designs/' + d.id + '/')]).toContain(link);
   } finally { await page.close(); }
 });
 

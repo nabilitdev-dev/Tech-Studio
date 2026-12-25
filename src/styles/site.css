@@ -223,11 +223,15 @@ form textarea { resize: vertical; line-height: 1.5 }
 form textarea::placeholder { color: var(--muted) }
 form button { justify-self: start }
 form button:disabled { opacity: .7; cursor: wait }
+.form-privacy { font-size: 13px; line-height: 1.5; color: var(--muted) }
+.form-privacy a { color: var(--body); text-decoration: underline; text-underline-offset: 3px }
+.form-privacy a:hover { color: var(--ink) }
 .form-status { font-size: 14px; line-height: 1.5; color: var(--body) }
 .form-status:empty { display: none }
 footer { border-top: 1px solid var(--line) }
-.footer-inner { justify-content: space-between; padding-block: 48px; color: var(--muted); font-size: 13px }
+.footer-inner { justify-content: space-between; column-gap: 32px; padding-block: 48px; color: var(--muted); font-size: 13px }
 .footer-inner .brand { color: var(--ink) }
+.footer-inner > a { flex: none }
 .footer-inner nav { display: flex; gap: 24px }
 .footer-inner > a:last-child { gap: 7px }
 .result { padding-bottom: 90px }
